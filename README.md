@@ -30,34 +30,41 @@ latexmk -pdf main.tex
 
 Then, in `main.tex`:
 
-1. Go to `FILL IN` and set the title, submission ID, abstract and keywords.
-2. Replace the skeleton text with your paper, and add your sources to `references.bib`.
+1. Set the title, submission ID, keywords and abstract at the top.
+2. Replace the text with your paper, and put your sources in `references.bib`.
 3. Go through [CHECKLIST.md](CHECKLIST.md) before you submit.
 
-Upload the **PDF** to AOM, not the `.tex` file, which can hold author details.
+The sample text is itself a guide: it explains headings, hypotheses, citations,
+tables, figures and appendices, and shows each one. [example.pdf](example.pdf)
+is the compiled result.
 
-## Settings
+Upload the **PDF** to AOM, not the source files, which can hold author details.
 
-Both are at the top of `main.tex`.
+## Options
 
-| Setting | Default | What it does |
+Set them at the top of `main.tex`, for example `\usepackage[conference,sharepages]{aom2027}`.
+
+| Option | Default | What it does |
 |---|---|---|
-| `\anonymoustrue` / `\anonymousfalse` | `\anonymoustrue` | Conference version without an author page, or journal version with one |
-| `\AtBeginDocument{\renewcommand{\efloatseparator}{}}` | Off (commented out) | Lets several tables or figures share a page at the end of the paper |
+| `conference` | On | No author page, for blind review |
+| `journal` | Off | Full title page with authors and acknowledgments |
+| `sharepages` | Off | Lets several tables or figures share a page at the end of the paper |
 
-The first setting removes only the author page. Check your own text for anything
-that identifies you, such as self-citations, footnotes, and links to your data,
-code or GitHub account.
+The `conference` option removes only the author page. Check your own text for
+anything that identifies you, such as self-citations, footnotes, and links to
+your data, code or GitHub account.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `main.tex` | The template: settings, setup and a short skeleton paper |
+| `main.tex` | Your paper; starts as a sample paper that explains the template |
 | `references.bib` | Sample references; replace them with yours |
+| `figures/` | Images; holds one sample figure |
+| `aom2027.sty` | Layout and commands; no need to edit |
 | `aomlike.bst` | AOM reference style; no need to edit |
 | `CHECKLIST.md` | The 2027 rules, one by one, with sources |
-| `example.pdf` | What the unedited template produces |
+| `example.pdf` | The compiled sample paper |
 | `LICENSE` | GPL-3.0 |
 
 ## Formatting
@@ -81,18 +88,23 @@ code or GitHub account.
 
 Based on the version of 25 October 2026.
 
-`main.tex`
+Structure and content
 
-- Conference first page without author details, and a switch between the two versions
+- Setup moved from the main file into `aom2027.sty`, with options and short
+  commands such as `\papertitle` and `\references`
+- New sample paper, references, table and figure
+
+Layout (`aom2027.sty`)
+
+- Conference first page without author details
 - 12-point figure notes and footnotes in the conference version
 - Line spacing that matches Word's double spacing
 - Punctuation kept inside the margins
+- Long table titles centered
 - Citations in one pair of parentheses sorted alphabetically
 - Same-year citations printed as (Lee, 2000a, 2000b), not (Lee, 2000a,b)
 - Title printed as typed, without automatic title case
-- Setting for several tables or figures per page moved to the top
 - Overleaf's false code-check warnings switched off for the setup code
-- Filler text replaced by a short skeleton
 
 `aomlike.bst`
 

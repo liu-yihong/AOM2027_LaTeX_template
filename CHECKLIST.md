@@ -83,4 +83,4 @@ abstract, authors and file cannot change.
    the AOM website say 12 January 2027.
 5. **Several tables or figures per page.** AOM states no rule for or against
    it. Its sample paper puts its table and figure on separate pages, which is
-   this template's default. Setting 2 at the top of main.tex lets them share.
+   this template's default. The `sharepages` option at the top of main.tex lets them share.

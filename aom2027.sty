@@ -1,0 +1,405 @@
+% aom2027.sty: setup for AOM 2027 Annual Meeting paper submissions (unofficial)
+% https://github.com/liu-yihong/AOM2027_LaTeX_template
+%
+% Original template: Gorkem Aksaray <aksarayg@tcd.ie>
+%   https://github.com/gaksaray/AOM-LaTeX-template
+% Modified for the AOM 2027 Annual Meeting by Yihong Liu, December 2026.
+% Changes are listed in README.md. License: GPL-3.0 (see LICENSE).
+%
+% You do not need to edit this file. Load it in main.tex with
+%   \usepackage[conference]{aom2027}
+%
+% Options:
+%   conference   (default) no author page, for blind review
+%   journal      full title page with authors and acknowledgments
+%   sharepages   let several tables or figures share a page (off by default)
+
+% Overleaf's code check misreads some definitions below, so it is switched
+% off for this file. This does not affect compiling.
+%%begin novalidate
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{aom2027}[2026/12/31 AOM 2027 Annual Meeting papers (unofficial)]
+
+\newif\ifaom@conference
+\newif\ifaom@sharepages
+\DeclareOption{conference}{\aom@conferencetrue}
+\DeclareOption{journal}{\aom@conferencefalse}
+\DeclareOption{sharepages}{\aom@sharepagestrue}
+\DeclareOption*{\PackageError{aom2027}{Unknown option '\CurrentOption'}%
+    {Use conference, journal or sharepages.}}
+\ExecuteOptions{conference}
+\ProcessOptions\relax
+
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{newtx}
+
+\RequirePackage[american]{babel}
+\RequirePackage{csquotes}
+
+\RequirePackage[protrusion=false]{microtype} % keep punctuation inside the 1-inch margins
+\RequirePackage{etoolbox}
+
+\RequirePackage[margin=1in]{geometry}
+%\RequirePackage{showframe} % uncomment to inspect page layout
+\RequirePackage[doublespacing]{setspace}
+\setstretch{1.9} % same line distance as Word's double spacing (27.6 pt);
+                 % comment out for LaTeX's tighter double spacing (24 pt)
+
+\RequirePackage[round,longnamesfirst,sort]{natbib}
+\bibliographystyle{aomlike}
+\setcitestyle{notesep={: }}
+\setlength\bibhang{0.5in}
+\renewcommand{\bibsection}{}
+% AOM/APA: use "&" between authors in parenthetical citations and "and" in
+% narrative ones. The bst joins the final author with \harvardand; we make it
+% \protected so it survives into the .aux unexpanded, then natbib renders every
+% author string through \NAT@nmfmt where \ifNAT@swa is true for \citep
+% (parenthetical) and false for \citet (narrative). The \harvardand switch must
+% come before \NAT@up so the latter stays adjacent to #1 (the \Cite* variants
+% make \NAT@up a one-argument macro).
+\protected\def\harvardand{and}
+\renewcommand\NAT@nmfmt[1]{{\ifNAT@swa\def\harvardand{\&}\fi\NAT@up#1}}
+% AOM: repeat the year for same-year works: (Lee, 2000a, 2000b), not (2000a,b).
+% The letter is kept as part of the year, so natbib does not shorten it.
+\let\aom@parsedate\NAT@parse@date
+\def\NAT@parse@date#1#2#3#4#5#6@@{%
+    \aom@parsedate#1#2#3#4#5#6@@%
+    \protected@edef\NAT@year{\NAT@year\NAT@exlab}%
+    \let\NAT@exlab\@empty
+}
+
+\RequirePackage{titling}
+\pretitle{
+    \pagenumbering{gobble}\setcounter{page}{0}
+    \centering\large\bfseries
+}
+\posttitle{
+    \par
+}
+\preauthor{
+    \begin{singlespace}
+        \centering\normalsize
+        \begin{tabular}[t]{c}
+}
+\postauthor{
+        \end{tabular}
+        \par
+    \end{singlespace}
+}
+\newcommand{\insertthanks}{\@thanks}
+\predate{
+    \begin{center}\normalsize
+    \textbf{\textit{Last update:}}
+}
+\postdate{
+    \par\end{center}
+    \insertthanks\emptythanks\clearpage
+    \pagenumbering{arabic}
+    \insertsubid
+    \begin{center}{\textbf{\mytitle}}\end{center}
+    \par\insertabstract\clearpage
+    \begin{center}{\textbf{\mytitle}}\end{center}
+    \vspace*{-0.5\baselineskip}
+}
+
+% Conference version: page 1 = submission ID, title, abstract, keywords.
+\newcommand{\makeconferencetitle}{%
+    \pagenumbering{arabic}%
+    \insertsubid
+    \begin{center}\textbf{\mytitle}\end{center}
+    \par\insertabstract\clearpage
+    \begin{center}\textbf{\mytitle}\end{center}
+    \vspace*{-0.5\baselineskip}%
+}
+
+\RequirePackage[max3]{authblk}
+
+\raggedright
+\raggedbottom
+\RequirePackage{indentfirst}
+\setlength{\parindent}{0.5in}
+
+\RequirePackage{enumitem}
+\setlist{nosep,labelindent=\parindent,leftmargin=*}
+
+\RequirePackage{titlecaps}
+\Addlcwords{a abaft about above afore after along amid among an apud as aside at atop below but by circa down for from given in into lest like mid midst minus near next of off on onto out over pace past per plus pro qua round sans save since than thru till times to under until unto up upon via vice with worth the and nor or yet so}
+
+\setcounter{secnumdepth}{0}
+
+\RequirePackage[compact]{titlesec}
+\titleformat{\section}
+    {\singlespacing\filcenter\normalfont\bfseries\uppercase}{\thesection}{0em}{}
+\titleformat{\subsection}
+    {\singlespacing\normalfont\bfseries}{\thesubsection}{0em}{\titlecap}
+\titleformat{\subsubsection}[runin]
+    {\normalfont\bfseries\itshape}{\thesubsubsection}{0em}{\hspace*{\parindent}}[.]
+%\titlespacing*{\section}{0pt}{*0}{0pt}
+%\titlespacing*{\subsection}{0pt}{*0}{0pt}
+%\titlespacing*{\subsubsection}{0pt}{*0}{0.2\parindent}
+
+\renewenvironment*{abstract}[1][<add keywords>]
+    {\def\keywords{#1}
+     \vspace*{2ex}\centerline{\textbf{ABSTRACT}}\vspace*{0.8ex}}
+    {\\[0.5\baselineskip]\noindent\textbf{Keywords:} \keywords}
+
+\newcommand{\theabstract}[2][<add keywords>]{%
+    \newcommand{\insertabstract}{%
+        \begin{abstract}[#1]
+            {#2}
+        \end{abstract}%
+    }%
+}
+
+\RequirePackage{ntheorem}
+\theoremstyle{plain}
+\theoremheaderfont{\normalfont\itshape}
+\theorembodyfont{\itshape}
+\theoremnumbering{arabic}
+\theoremseparator{.}
+\theorempreskip{0\topsep}
+\theorempostskip{0\topsep}
+\theoremindent\parindent
+\theoremrightindent\parindent
+\theoremsymbol{}
+\theoremprework{\singlespacing}
+\theorempostwork{}
+
+\newtheorem{hypothesis}{Hypothesis}
+\newcounter{subhypothesis}
+\let\savedc@hypothesis\c@hypothesis
+\newcommand{\subhypothesis}{%
+    \setcounter{subhypothesis}{0}%
+    \stepcounter{hypothesis}%
+    \edef\saved@hypothesis{\thehypothesis}%
+    \let\c@hypothesis\c@subhypothesis
+    \renewcommand{\thehypothesis}{\saved@hypothesis\alph{hypothesis}}%
+}
+\newcommand{\normhypothesis}{%
+    \let\c@hypothesis\savedc@hypothesis
+    \renewcommand\thehypothesis{\arabic{hypothesis}}%
+}
+
+\RequirePackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\newcommand{\submissionid}[1]{%
+    \newcommand{\insertsubid}{%
+        \thispagestyle{fancy}%
+        \renewcommand{\headrulewidth}{0pt}%
+        \fancyhead[L]{}%
+        \fancyhead[R]{Submission ID: {#1}}%
+    }%
+}
+
+\RequirePackage{pdflscape}
+\RequirePackage{graphicx}
+\RequirePackage[skip=\topsep,labelsep=newline]{caption}
+\captionsetup{figurename=FIGURE,tablename=TABLE}
+\captionsetup[figure]{font=bf}
+\captionsetup[table]{font=bf,justification=centering}
+
+\RequirePackage[nolists,tablesfirst]{endfloat}
+\ifaom@sharepages
+    \renewcommand{\efloatseparator}{}% several tables or figures per page
+\fi
+
+% In-text marker left where a deferred float originally appeared.
+\newcommand{\aom@floatmarker}[2]{%
+    \begin{singlespace}\centering
+    ------------------------------------\\*
+    Insert #1 #2\ about here\\*
+    ------------------------------------
+    \end{singlespace}%
+}
+\renewcommand{\figureplace}{\aom@floatmarker{Figure}{\thepostfigure}}
+\renewcommand{\tableplace}{\aom@floatmarker{Table}{\theposttable}}
+
+\newenvironment{lfigure}[1][h]{
+    \begin{landscape}
+        \begin{figure}[#1]
+}{
+        \end{figure}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{lfigure}{figure}
+
+\newenvironment{ltable}[1][h]{
+    \begin{landscape}
+        \begin{table}[#1]
+}{
+        \end{table}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{ltable}{table}
+
+% AOM asks for 12-point type and lists no exceptions, so the conference
+% version keeps figure notes and footnotes at 12 point.
+\ifaom@conference
+    \newcommand{\aomnotefont}{normalsize}
+    \renewcommand{\footnotesize}{\normalsize}
+\else
+    \newcommand{\aomnotefont}{small}
+\fi
+\newcommand\figurenote[2][width=\linewidth]{
+    \captionsetup{#1,font=\aomnotefont}
+    \caption*{\textit{Notes:} {#2}}
+}
+
+\newenvironment{addfigure}[4]{
+    \begin{figure}[h]
+        \centering
+        \caption{#3}
+        \begin{minipage}{#1}
+            \includegraphics[width=\textwidth]{#2}
+            \figurenote{#4}
+}{
+        \end{minipage}
+    \end{figure}
+}
+\DeclareDelayedFloatFlavor{addfigure}{figure}
+
+\newenvironment{addlfigure}[4]{
+    \begin{landscape}
+        \begin{addfigure}{#1}{#2}{#3}{#4}%
+}{%
+        \end{addfigure}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{addlfigure}{figure}
+
+\RequirePackage{booktabs}
+\RequirePackage{multirow}
+\RequirePackage{threeparttable}
+%\AtBeginEnvironment{threeparttable}{\normalsize}
+%\AtBeginEnvironment{tablenotes}{\footnotesize}
+\newcommand{\aom@tablenote}[2]{%
+    \begin{tablenotes}[para,flushleft]
+        \item \textit{#1:} {#2}
+    \end{tablenotes}%
+}
+\newcommand{\tablenote}{\aom@tablenote{Notes}}
+\newcommand{\tablesource}{\aom@tablenote{Source}}
+
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\newcommand{\starlegend}{%
+    \vspace*{0.25\baselineskip}%
+    \setlength{\tabcolsep}{1pt}%
+    \begin{tabular}{rl}
+        \sym{\dagger} & \(p<.10\)\\
+        \sym{*}       & \(p<.05\)\\
+        \sym{**}      & \(p<.01\)\\
+        \sym{***}     & \(p<.001\)
+    \end{tabular}%
+}
+
+\newenvironment{tptable}[1][h]{
+    \begin{table}[#1]
+        \centering
+        \begin{threeparttable}[b]
+}{
+        \end{threeparttable}
+    \end{table}
+}
+\newenvironment{ltptable}[1][h]{
+    \begin{landscape}
+        \begin{tptable}[#1]
+}{
+        \end{tptable}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{tptable}{table}
+\DeclareDelayedFloatFlavor{ltptable}{table}
+
+\newcommand{\clearendfloats}{
+    \clearpage
+    \processdelayedfloats
+    \clearpage
+}
+\newcommand{\resetfloatcounters}{
+    \setcounter{posttable}{0}
+    \setcounter{table}{0}
+    \setcounter{postfigure}{0}
+    \setcounter{figure}{0}
+}
+\preto{\appendix}{
+    \efloat@restorefloats % disables endfloat!
+}
+\appto{\appendix}{
+    \clearendfloats
+
+    \pretocmd{\section}{
+        \clearendfloats
+        \resetfloatcounters
+    }{}{}
+
+    \setcounter{secnumdepth}{1}
+
+    \titleformat{\section}
+        {\singlespacing\filcenter\normalfont\bfseries\uppercase}
+        {APPENDIX \thesection:}{0.5em}{}
+
+    % Appendix tables and figures are numbered per section (e.g., A1, B2):
+    \renewcommand{\theposttable}{\Alph{section}\arabic{posttable}}
+    \renewcommand{\thetable}{\Alph{section}\arabic{table}}
+    \renewcommand{\thepostfigure}{\Alph{section}\arabic{postfigure}}
+    \renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+    \resetfloatcounters
+}
+
+\newcommand{\invisiblesection}[1]{%
+    \refstepcounter{section}%
+    \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+    \sectionmark{#1}%
+}
+
+\RequirePackage[hidelinks]{hyperref}
+\newcommand{\email}[1]{\href{mailto:#1}{\textit{e-mail: #1}}}
+
+% ----- Commands for the paper's details ----------------------------------
+
+\newcommand{\mytitle}{\PackageWarningNoLine{aom2027}{No \string\papertitle\space given}}
+\newcommand{\papertitle}[1]{\renewcommand{\mytitle}{#1}}
+
+\newcommand{\aom@keywords}{}
+\newcommand{\keywords}[1]{\renewcommand{\aom@keywords}{#1}}
+\newcommand{\paperabstract}[1]{\theabstract[\aom@keywords]{#1}}
+
+% \paperauthor{Name}{Address lines}: printed in the journal version only
+\newcommand{\paperauthor}[2]{\author{\uppercase{#1}}\affil{#2}}
+\newcommand{\aom@thanks}{}
+\newcommand{\acknowledgments}[1]{\renewcommand{\aom@thanks}{#1}}
+\AtBeginDocument{%
+    \ifaom@conference\else
+        \ifx\aom@thanks\@empty
+            \title{\mytitle}%
+        \else
+            \title{\mytitle\thanks{\aom@thanks}}%
+        \fi
+    \fi
+}
+\date{\today}
+
+% \maketitle prints the front matter of the chosen version.
+\ifaom@conference
+    \renewcommand{\maketitle}{\makeconferencetitle}
+\fi
+
+% Code samples in verbatim are single-spaced.
+\AtBeginEnvironment{verbatim}{\singlespacing}
+
+% \introduction starts the paper; AOM style prints no heading above it.
+\newcommand{\introduction}{\invisiblesection{Introduction}}
+
+% \references{file}: heading and single-spaced list on a new page
+\newcommand{\references}[1]{%
+    \newpage
+    \section{References}
+    \begin{singlespace}
+        \bibliography{#1}
+    \end{singlespace}
+}
+
+%%end novalidate
+\endinput
