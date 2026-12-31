@@ -28,6 +28,7 @@
 %%%    1. @misc entries print the url field
 %%%    2. @article without an author puts the periodical in author position,
 %%%       followed by the volume or, without one, the month field, and pages
+%%%       (in the text, the name of the periodical is in italics)
 %%%    3. @inproceedings and @proceedings print "Address: Publisher"
 %%% ====================================================================
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -357,10 +358,20 @@ FUNCTION {make.full.names}
   if$
 }
 
+FUNCTION {no.author.article}	% AOM: "BusinessWeek. 1998. Title. October 19: 86-94."
+{ type$ "article" =
+    { author empty$ key empty$ and journal empty$ not and }
+    { #0 }
+  if$
+}
+
 FUNCTION {output.bibitem}
 { newline$
   "\bibitem[" write$
-  label write$
+  no.author.article
+    { "{\emph{" journal * "}}(" * year field.or.null * extra.label * write$ }
+    { label write$ }
+  if$
   ")" make.full.names duplicate$ short.list =
      { pop$ }
      { * }
@@ -626,13 +637,6 @@ FUNCTION {format.book.crossref}
 FUNCTION {format.incoll.inproc.crossref}
 { "In"							% this is for apalike
   " \cite{" * crossref * "}" *
-}
-
-FUNCTION {no.author.article}	% AOM: "BusinessWeek. 1998. Title. October 19: 86-94."
-{ type$ "article" =
-    { author empty$ key empty$ and journal empty$ not and }
-    { #0 }
-  if$
 }
 
 FUNCTION {format.date.pages}

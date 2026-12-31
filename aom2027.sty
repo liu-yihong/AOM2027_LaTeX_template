@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 v1.2 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.3 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -273,6 +273,9 @@
 \ifaom@conference
     \newcommand{\aomnotefont}{normalsize}
     \renewcommand{\footnotelayout}{\normalsize}
+    % Same size for the number in the text and the number at the note.
+    \let\aom@makefntext\@makefntext
+    \renewcommand{\@makefntext}[1]{\normalsize\aom@makefntext{#1}}
 \else
     \newcommand{\aomnotefont}{small}
 \fi

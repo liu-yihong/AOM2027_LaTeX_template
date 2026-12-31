@@ -44,7 +44,7 @@ Then, in `main.tex`:
 
 The sample text is itself a guide: it explains headings, hypotheses, citations,
 tables, figures and appendices, and shows each one. [example.pdf](example.pdf)
-is the compiled result (made without Times New Roman installed, so it shows the clone).
+is the result, compiled on Overleaf with XeLaTeX and Times New Roman.
 
 Upload the **PDF** to AOM, not the source files, which can hold author details.
 
@@ -139,7 +139,7 @@ Layout (`aom2027.sty`)
 `aomlike.bst`
 
 - `@misc` entries print the `url` field
-- Articles without an author start with the name of the periodical
+- Articles without an author start with the name of the periodical, in italics in the text
 - Proceedings print "Address: Publisher"
 
 ## Known limits
