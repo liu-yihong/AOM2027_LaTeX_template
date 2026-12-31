@@ -27,7 +27,8 @@
 %%%  Modified 31 December 2026 by Yihong Liu for the AOM 2027 template:
 %%%    1. @misc entries print the url field
 %%%    2. @article without an author puts the periodical in author position,
-%%%       followed by the month field and pages (AOM Style Guide)
+%%%       followed by the volume or, without one, the month field, and pages
+%%%    3. @inproceedings and @proceedings print "Address: Publisher"
 %%% ====================================================================
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % BibTeX `apa' bibliography style (24-Jan-88 version)
@@ -635,7 +636,7 @@ FUNCTION {no.author.article}	% AOM: "BusinessWeek. 1998. Title. October 19: 86-9
 }
 
 FUNCTION {format.date.pages}
-{ month empty$
+{ month empty$ volume empty$ not or
     { format.vol.num.pages }
     { pages empty$
         { month }
@@ -806,10 +807,11 @@ FUNCTION {inproceedings}
     { format.in.ed.booktitle "booktitle" output.check
       format.number.series output
       format.pages output.colon
-      address output					% for apalike
-      new.sentence					% there's no year
-      organization output				% here so things
-      publisher output					% are simpler
+      new.sentence
+      organization output
+      new.sentence
+      address output
+      publisher output.colon				% "Address: Publisher"
     }
     { format.incoll.inproc.crossref output.nonnull
       format.pages output.colon
@@ -897,10 +899,11 @@ FUNCTION {proceedings}
   format.btitle "title" output.check
   format.bvolume output
   format.number.series output
-  address output				% for apalike
-  new.sentence					% we always output
-  organization output				% a nonempty organization
-  publisher output				% here
+  new.sentence
+  organization output
+  new.sentence
+  address output
+  publisher output.colon			% "Address: Publisher"
   new.block
   note output
   fin.entry

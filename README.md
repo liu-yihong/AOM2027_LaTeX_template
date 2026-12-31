@@ -12,7 +12,8 @@ which targets AOM journals and opens with an author page.
 > Check the [current guidelines](https://www.aom.org/events/annual-meeting/submitting/submission-guidelines/)
 > before you submit. Papers that miss AOM's formatting rules are not reviewed.
 
-**Deadline:** Tuesday, 12 January 2027, 17:00 Eastern Time (UTC-5).
+**Deadline:** Tuesday, 12 January 2027, 17:00 Eastern Time (UTC-5). See
+[CHECKLIST.md](CHECKLIST.md) for the details.
 
 ## Quick start
 
@@ -20,13 +21,20 @@ which targets AOM journals and opens with an author page.
 
 1. On GitHub, choose **Code > Download ZIP**.
 2. In Overleaf, choose **New Project > Upload Project** and select the ZIP.
-3. Open `main.tex` and click **Recompile**.
+3. In the project's settings, set the compiler to **XeLaTeX**.
+4. Open `main.tex` and click **Recompile**.
 
 **On your computer** (TeX Live or MiKTeX)
 
 ```sh
-latexmk -pdf main.tex
+latexmk -xelatex main.tex
 ```
+
+XeLaTeX and LuaLaTeX use the real Times New Roman if it is installed, as on
+Overleaf. Otherwise, and with pdfLaTeX, the template uses TeX Gyre Termes, a
+Times clone.
+
+For A4 paper, change `letterpaper` to `a4paper` in the first line of code.
 
 Then, in `main.tex`:
 
@@ -36,7 +44,7 @@ Then, in `main.tex`:
 
 The sample text is itself a guide: it explains headings, hypotheses, citations,
 tables, figures and appendices, and shows each one. [example.pdf](example.pdf)
-is the compiled result.
+is the compiled result (made without Times New Roman installed, so it shows the clone).
 
 Upload the **PDF** to AOM, not the source files, which can hold author details.
 
@@ -69,7 +77,7 @@ your data, code or GitHub account.
 
 ## Formatting
 
-- US Letter, 1-inch margins, 12-point Times New Roman equivalent (TeX Gyre Termes)
+- US Letter or A4, 1-inch margins, 12-point Times New Roman
 - Double spacing that matches Word's
 - Submission ID at the top right of page 1, and every page numbered
 - AOM's three heading levels, and numbered, indented hypotheses
@@ -80,9 +88,18 @@ your data, code or GitHub account.
 
 - **Book titles** print as typed. Capitalize only the first word and the first word after a colon.
 - **Article titles** are lowercased automatically. Protect names with braces: `{US} firms`.
+  The first word after a colon keeps its capital; after a long dash, protect it: `---{A} subtitle`.
 - **Issue numbers:** fill in `number` only if every issue of the journal starts at page 1.
 - **Web pages:** use `@misc` with `url`, and put the access date in `note`.
 - **Articles without an author:** use `@article` without `author`, and put the date in `month`, such as `month = {October 19}`.
+
+## Tables and figures
+
+- Put the label inside the title: `{Research Model\label{fig:model}}`.
+- Keep `\end{tptable}` and `\end{addfigure}` on a line of their own.
+- Use `\sym{*}` for significance stars, and `\starlegend` below a table note for a full legend.
+- Leave the last argument of `addfigure` empty if the figure needs no note.
+- Remove personal data from images before adding them.
 
 ## Changes from the original
 
@@ -96,7 +113,13 @@ Structure and content
 
 Layout (`aom2027.sty`)
 
-- Conference first page without author details
+- Real Times New Roman with XeLaTeX or LuaLaTeX
+- Conference first page without author details; author data never reaches the PDF
+- Journal version without page numbers or submission ID, as the Style Guide asks
+- Footnotes at the foot of the page, also on short pages
+- Headings with 1.5 spacing, printed as typed
+- Web addresses in the text font
+- Missing details give a warning, not an error
 - 12-point figure notes and footnotes in the conference version
 - Line spacing that matches Word's double spacing
 - Punctuation kept inside the margins
@@ -104,17 +127,19 @@ Layout (`aom2027.sty`)
 - Citations in one pair of parentheses sorted alphabetically
 - Same-year citations printed as (Lee, 2000a, 2000b), not (Lee, 2000a,b)
 - Title printed as typed, without automatic title case
+- Author data of included PDF figures left out
 - Overleaf's false code-check warnings switched off for the setup code
 
 `aomlike.bst`
 
 - `@misc` entries print the `url` field
 - Articles without an author start with the name of the periodical
+- Proceedings print "Address: Publisher"
 
 ## Known limits
 
-- The PDF names its font "TeX Gyre Termes", not "Times New Roman". Whether AOM's
-  automatic check reads font names is not known, so upload a draft early.
+- Whether AOM's automatic check reads font names is not known. Compile with
+  XeLaTeX where Times New Roman is installed, and upload a draft early.
 - Covers papers only, not symposium, PDW or caucus proposals.
 
 ## Credits and license

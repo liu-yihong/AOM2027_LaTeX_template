@@ -1,8 +1,11 @@
+% !TEX program = xelatex
 % AOM 2027 Annual Meeting paper (unofficial template)
 % https://github.com/liu-yihong/AOM2027_LaTeX_template
+% Compile with XeLaTeX to get the real Times New Roman (Overleaf: set the
+% compiler in the project's settings). pdfLaTeX works too, with a Times clone.
 % The layout is defined in aom2027.sty. License: GPL-3.0 (see LICENSE).
 
-\documentclass[12pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article} % or a4paper; AOM accepts both
 
 % Options:
 %   conference   no author page, for blind review (use this for AOM)
@@ -69,7 +72,7 @@ AOM uses three levels of headings, none of them numbered. This section shows all
 The text continues on the same line, and the period after the heading is added for you.
 
 \subsubsection{Number of headings}
-Do not skip a level, and use second- and third-level headings in sets of two or more.
+Type headings in the capitalization you want. Do not skip a level, and use second- and third-level headings in sets of two or more.
 
 \subsection{Hypotheses}
 
@@ -121,7 +124,7 @@ Review is double-blind. Cite your own work in the third person, as you would any
 
 \subsection{Tables}
 
-Write a table where you discuss it. It moves to the end of the paper, and a marker shows its place in the text. Table~\ref{tab:descriptives} uses the \texttt{tptable} environment, which keeps the notes as wide as the table. For a wide table on a landscape page, use \texttt{ltptable}.
+Write a table where you discuss it. It moves to the end of the paper, and a marker shows its place in the text. Table~\ref{tab:descriptives} uses the \texttt{tptable} environment, which keeps the notes as wide as the table. For a wide table on a landscape page, use \texttt{ltptable}. Write \verb|\sym{*}| for significance stars; \verb|\starlegend| below the note prints a full legend.
 
 \begin{tptable}
     \caption{Means, Standard Deviations, and Correlations}\label{tab:descriptives}
@@ -130,18 +133,19 @@ Write a table where you discuss it. It moves to the end of the paper, and a mark
         Variable               & Mean & s.d. & 1      & 2    & 3    \\
         \midrule
         1. Team performance    & 3.52 & 0.81 &        &      &      \\
-        2. Team diversity      & 0.46 & 0.19 & .21*   &      &      \\
+        2. Team diversity      & 0.46 & 0.19 & .21\sym{*} &      &      \\
         3. Task complexity     & 2.94 & 0.77 & $-$.08 & .12  &      \\
-        4. Team tenure         & 4.10 & 1.65 & .17*   & .05  & .03  \\
+        4. Team tenure         & 4.10 & 1.65 & .17\sym{*} & .05  & .03  \\
         \bottomrule
     \end{tabular}
-    \tablenote{Invented values for illustration; \textit{n} = 150 teams. \mbox{* \textit{p} $<$ .05.}}
+    \tablenote{Invented values for illustration; \textit{n} = 150 teams. \mbox{\sym{*} \(p < .05\).}}
 \end{tptable}
 
 \subsection{Figures}
 
-Save the image in the \texttt{figures} folder and add it with \texttt{addfigure}, which takes the width, the file, the title, and a note. Figure~\ref{fig:model} is an example. The landscape version is \texttt{addlfigure}.
+Save the image in the \texttt{figures} folder and add it with \texttt{addfigure}, which takes the width, the file, the title, and a note. Figure~\ref{fig:model} is an example. Put the label inside the title, and leave the note empty if you need none. The landscape version is \texttt{addlfigure}.
 
+% Keep \end{addfigure} on a line of its own; the same goes for tables.
 \begin{addfigure}{0.9\linewidth}{figures/model}{Sample Research Model\label{fig:model}}{Invented model for illustration.}
 \end{addfigure}
 

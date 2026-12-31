@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.1 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -31,21 +31,50 @@
 \ExecuteOptions{conference}
 \ProcessOptions\relax
 
-\RequirePackage[utf8]{inputenc}
-\RequirePackage[T1]{fontenc}
-\RequirePackage{newtx}
+% ----- Fonts --------------------------------------------------------------
+% XeLaTeX and LuaLaTeX use the real Times New Roman if it is installed, as on
+% Overleaf. pdfLaTeX cannot, so it uses TeX Gyre Termes, a Times clone.
+\RequirePackage{iftex}
+\iftutex
+    \RequirePackage{amsmath}
+    \renewcommand{\rmdefault}{ntxtlf}% letters and symbols in math
+    \RequirePackage{newtxmath}
+    \RequirePackage[no-math]{fontspec}
+    \IfFontExistsTF{Times New Roman}{%
+        \setmainfont{Times New Roman}%
+    }{%
+        \PackageWarningNoLine{aom2027}{Times New Roman is not installed;
+            using TeX Gyre Termes instead}%
+        \setmainfont{texgyretermes}[
+            Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+            ItalicFont=*-italic, BoldItalicFont=*-bolditalic]%
+    }
+    % Numbers in math use the text font.
+    \DeclareSymbolFont{aomdigits}{TU}{\rmdefault}{m}{n}
+    \SetSymbolFont{aomdigits}{bold}{TU}{\rmdefault}{b}{n}
+    \@tfor\aom@digit:=0123456789\do{%
+        \expandafter\DeclareMathSymbol\expandafter{\aom@digit}%
+            {\mathalpha}{aomdigits}{\expandafter`\aom@digit}}
+\else
+    \RequirePackage[utf8]{inputenc}
+    \RequirePackage[T1]{fontenc}
+    \RequirePackage{newtx}
+\fi
+% Leave file names and author data of included PDF figures out of the paper.
+\ifdefined\pdfsuppressptexinfo \pdfsuppressptexinfo=-1 \fi
+\ifluatex \pdfvariable suppressoptionalinfo 1023 \fi
 
 \RequirePackage[american]{babel}
 \RequirePackage{csquotes}
 
-\RequirePackage[protrusion=false]{microtype} % keep punctuation inside the 1-inch margins
 \RequirePackage{etoolbox}
 
-\RequirePackage[margin=1in]{geometry}
+\RequirePackage[margin=1in,headheight=14.5pt]{geometry}
 %\RequirePackage{showframe} % uncomment to inspect page layout
 \RequirePackage[doublespacing]{setspace}
 \setstretch{1.9} % same line distance as Word's double spacing (27.6 pt);
                  % comment out for LaTeX's tighter double spacing (24 pt)
+\RequirePackage[bottom]{footmisc} % footnotes at the foot of the page
 
 \RequirePackage[round,longnamesfirst,sort]{natbib}
 \bibliographystyle{aomlike}
@@ -70,10 +99,11 @@
     \let\NAT@exlab\@empty
 }
 
+% Journal version. AOM's Style Guide asks journal authors to leave out page
+% numbers and running heads, so this version prints neither.
 \RequirePackage{titling}
 \pretitle{
-    \pagenumbering{gobble}\setcounter{page}{0}
-    \centering\large\bfseries
+    \centering\normalsize\bfseries
 }
 \posttitle{
     \par
@@ -96,8 +126,7 @@
 \postdate{
     \par\end{center}
     \insertthanks\emptythanks\clearpage
-    \pagenumbering{arabic}
-    \insertsubid
+    \setcounter{page}{1}%
     \begin{center}{\textbf{\mytitle}}\end{center}
     \par\insertabstract\clearpage
     \begin{center}{\textbf{\mytitle}}\end{center}
@@ -124,34 +153,38 @@
 \RequirePackage{enumitem}
 \setlist{nosep,labelindent=\parindent,leftmargin=*}
 
-\RequirePackage{titlecaps}
-\Addlcwords{a abaft about above afore after along amid among an apud as aside at atop below but by circa down for from given in into lest like mid midst minus near next of off on onto out over pace past per plus pro qua round sans save since than thru till times to under until unto up upon via vice with worth the and nor or yet so}
-
 \setcounter{secnumdepth}{0}
+
+% AOM: headings that run over one line have 1.5 spacing (20.7 pt, as in Word).
+\newcommand{\aom@headspacing}{\setstretch{1.43}}
 
 \RequirePackage[compact]{titlesec}
 \titleformat{\section}
-    {\singlespacing\filcenter\normalfont\bfseries\uppercase}{\thesection}{0em}{}
+    {\aom@headspacing\filcenter\normalfont\bfseries\uppercase}{\thesection}{0em}{}
 \titleformat{\subsection}
-    {\singlespacing\normalfont\bfseries}{\thesubsection}{0em}{\titlecap}
+    {\aom@headspacing\normalfont\bfseries}{\thesubsection}{0em}{}
 \titleformat{\subsubsection}[runin]
     {\normalfont\bfseries\itshape}{\thesubsubsection}{0em}{\hspace*{\parindent}}[.]
 %\titlespacing*{\section}{0pt}{*0}{0pt}
 %\titlespacing*{\subsection}{0pt}{*0}{0pt}
 %\titlespacing*{\subsubsection}{0pt}{*0}{0.2\parindent}
 
-\renewenvironment*{abstract}[1][<add keywords>]
-    {\def\keywords{#1}
-     \vspace*{2ex}\centerline{\textbf{ABSTRACT}}\vspace*{0.8ex}}
-    {\\[0.5\baselineskip]\noindent\textbf{Keywords:} \keywords}
-
-\newcommand{\theabstract}[2][<add keywords>]{%
-    \newcommand{\insertabstract}{%
-        \begin{abstract}[#1]
-            {#2}
-        \end{abstract}%
+\renewenvironment*{abstract}{%
+    \vspace*{2ex}\centerline{\textbf{ABSTRACT}}\vspace*{0.8ex}%
+}{%
+    \par
+    \ifdefempty{\aom@keywords}{%
+        \PackageWarningNoLine{aom2027}{No \string\keywords\space given}%
+    }{%
+        \vspace*{0.5\baselineskip}%
+        \noindent\textbf{Keywords:} \aom@keywords\par
     }%
 }
+
+\newcommand{\insertabstract}{%
+    \PackageWarningNoLine{aom2027}{No \string\paperabstract\space given}}
+\newcommand{\paperabstract}[1]{%
+    \renewcommand{\insertabstract}{\begin{abstract}#1\end{abstract}}}
 
 \RequirePackage{ntheorem}
 \theoremstyle{plain}
@@ -183,9 +216,10 @@
 }
 
 \RequirePackage{fancyhdr}
-\setlength{\headheight}{14.5pt}
+\newcommand{\insertsubid}{%
+    \PackageWarningNoLine{aom2027}{No \string\submissionid\space given}}
 \newcommand{\submissionid}[1]{%
-    \newcommand{\insertsubid}{%
+    \renewcommand{\insertsubid}{%
         \thispagestyle{fancy}%
         \renewcommand{\headrulewidth}{0pt}%
         \fancyhead[L]{}%
@@ -238,13 +272,16 @@
 % version keeps figure notes and footnotes at 12 point.
 \ifaom@conference
     \newcommand{\aomnotefont}{normalsize}
-    \renewcommand{\footnotesize}{\normalsize}
+    \renewcommand{\footnotelayout}{\normalsize}
 \else
     \newcommand{\aomnotefont}{small}
 \fi
 \newcommand\figurenote[2][width=\linewidth]{
-    \captionsetup{#1,font=\aomnotefont}
-    \caption*{\textit{Notes:} {#2}}
+    \ifstrempty{#2}{}{%
+        \captionsetup{#1,font=\aomnotefont,%
+            justification=raggedright,singlelinecheck=false}%
+        \caption*{\textit{Notes:} {#2}}%
+    }%
 }
 
 \newenvironment{addfigure}[4]{
@@ -275,8 +312,9 @@
 %\AtBeginEnvironment{threeparttable}{\normalsize}
 %\AtBeginEnvironment{tablenotes}{\footnotesize}
 \newcommand{\aom@tablenote}[2]{%
-    \begin{tablenotes}[para,flushleft]
-        \item \textit{#1:} {#2}
+    \begin{tablenotes}[flushleft]
+        \setlength{\labelsep}{0pt}%
+        \item[]\textit{#1:} {#2}
     \end{tablenotes}%
 }
 \newcommand{\tablenote}{\aom@tablenote{Notes}}
@@ -337,7 +375,7 @@
     \setcounter{secnumdepth}{1}
 
     \titleformat{\section}
-        {\singlespacing\filcenter\normalfont\bfseries\uppercase}
+        {\aom@headspacing\filcenter\normalfont\bfseries\uppercase}
         {APPENDIX \thesection:}{0.5em}{}
 
     % Appendix tables and figures are numbered per section (e.g., A1, B2):
@@ -355,6 +393,7 @@
 }
 
 \RequirePackage[hidelinks]{hyperref}
+\urlstyle{same} % web addresses in the text font
 \newcommand{\email}[1]{\href{mailto:#1}{\textit{e-mail: #1}}}
 
 % ----- Commands for the paper's details ----------------------------------
@@ -364,19 +403,23 @@
 
 \newcommand{\aom@keywords}{}
 \newcommand{\keywords}[1]{\renewcommand{\aom@keywords}{#1}}
-\newcommand{\paperabstract}[1]{\theabstract[\aom@keywords]{#1}}
 
-% \paperauthor{Name}{Address lines}: printed in the journal version only
-\newcommand{\paperauthor}[2]{\author{\uppercase{#1}}\affil{#2}}
+% \paperauthor{Name}{Address lines} and \acknowledgments{Text}: used in the
+% journal version only. The conference version discards them, so they cannot
+% reach the PDF.
 \newcommand{\aom@thanks}{}
-\newcommand{\acknowledgments}[1]{\renewcommand{\aom@thanks}{#1}}
+\ifaom@conference
+    \newcommand{\paperauthor}[2]{}
+    \newcommand{\acknowledgments}[1]{}
+\else
+    \newcommand{\paperauthor}[2]{\author{\uppercase{#1}}\affil{#2}}
+    \newcommand{\acknowledgments}[1]{\renewcommand{\aom@thanks}{#1}}
+\fi
 \AtBeginDocument{%
     \ifaom@conference\else
-        \ifx\aom@thanks\@empty
-            \title{\mytitle}%
-        \else
-            \title{\mytitle\thanks{\aom@thanks}}%
-        \fi
+        \ifdefempty{\aom@thanks}%
+            {\title{\mytitle}}%
+            {\title{\mytitle\thanks{\aom@thanks}}}%
     \fi
 }
 \date{\today}
@@ -384,6 +427,15 @@
 % \maketitle prints the front matter of the chosen version.
 \ifaom@conference
     \renewcommand{\maketitle}{\makeconferencetitle}
+\else
+    \let\aom@maketitle\maketitle
+    \renewcommand{\maketitle}{%
+        \pagestyle{empty}%
+        \hypersetup{pageanchor=false}%
+        \aom@maketitle
+        \thispagestyle{empty}%
+        \hypersetup{pageanchor=true}%
+    }
 \fi
 
 % Code samples in verbatim are single-spaced.
