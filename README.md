@@ -101,6 +101,12 @@ your data, code or GitHub account.
 - Leave the last argument of `addfigure` empty if the figure needs no note.
 - Remove personal data from images before adding them.
 
+## Equations
+
+`amsmath` is already loaded, so `align`, `\text` and `\eqref` work. To give it an
+option, put it in the first line of code, such as `\documentclass[12pt,letterpaper,fleqn]{article}`,
+rather than loading the package again.
+
 ## Changes from the original
 
 Based on the version of 25 October 2026.

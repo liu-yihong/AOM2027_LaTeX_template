@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 v1.1 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.2 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -34,9 +34,9 @@
 % ----- Fonts --------------------------------------------------------------
 % XeLaTeX and LuaLaTeX use the real Times New Roman if it is installed, as on
 % Overleaf. pdfLaTeX cannot, so it uses TeX Gyre Termes, a Times clone.
+\RequirePackage{amsmath}
 \RequirePackage{iftex}
 \iftutex
-    \RequirePackage{amsmath}
     \renewcommand{\rmdefault}{ntxtlf}% letters and symbols in math
     \RequirePackage{newtxmath}
     \RequirePackage[no-math]{fontspec}
@@ -186,7 +186,7 @@
 \newcommand{\paperabstract}[1]{%
     \renewcommand{\insertabstract}{\begin{abstract}#1\end{abstract}}}
 
-\RequirePackage{ntheorem}
+\RequirePackage[amsmath]{ntheorem}
 \theoremstyle{plain}
 \theoremheaderfont{\normalfont\itshape}
 \theorembodyfont{\itshape}
@@ -321,7 +321,7 @@
 \newcommand{\tablesource}{\aom@tablenote{Source}}
 
 \def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
-\newcommand{\starlegend}{%
+\newcommand{\starlegend}{{%
     \vspace*{0.25\baselineskip}%
     \setlength{\tabcolsep}{1pt}%
     \begin{tabular}{rl}
@@ -330,7 +330,7 @@
         \sym{**}      & \(p<.01\)\\
         \sym{***}     & \(p<.001\)
     \end{tabular}%
-}
+}}
 
 \newenvironment{tptable}[1][h]{
     \begin{table}[#1]
@@ -433,7 +433,7 @@
         \pagestyle{empty}%
         \hypersetup{pageanchor=false}%
         \aom@maketitle
-        \thispagestyle{empty}%
+        \thispagestyle{empty}% titling resets the style of the page after the abstract
         \hypersetup{pageanchor=true}%
     }
 \fi
