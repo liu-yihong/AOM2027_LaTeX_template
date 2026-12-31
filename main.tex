@@ -1,0 +1,504 @@
+% LaTeX template for AOM 2027 Annual Meeting paper submissions (unofficial)
+% https://github.com/liu-yihong/AOM2027_LaTeX_template
+%
+% Original template: Gorkem Aksaray <aksarayg@tcd.ie>
+%   https://github.com/gaksaray/AOM-LaTeX-template
+% Modified for the AOM 2027 Annual Meeting by Yihong Liu, December 2026.
+% Changes are listed in README.md. License: GPL-3.0 (see LICENSE).
+%
+% You may use pdfLaTeX, XeLaTeX, or any other engine to typeset this document.
+% This is not an official AOM template. Check the current AOM guidelines
+% yourself before submitting; CHECKLIST.md lists the 2027 rules.
+
+\documentclass[
+    12pt,
+    letterpaper
+]{article}
+
+% ===== SETTINGS ==========================================================
+
+% 1. Version
+\newif\ifanonymous
+\anonymoustrue     % AOM Annual Meeting: no author page, blind review
+%\anonymousfalse   % journal or personal version: full title page
+
+% 2. Several tables or figures on one page (off by default)
+% By default, each table and figure at the end of the paper gets its own
+% page, as in AOM's sample paper. Remove the % below to let small ones share
+% a page, which saves space under the 40-page limit. AOM's 2027 guidelines
+% and Style Guide state no rule either way. Tables still come before figures.
+%\AtBeginDocument{\renewcommand{\efloatseparator}{}}
+
+% =========================================================================
+
+% Overleaf's code check misreads the definitions below, so it is switched off
+% until "end novalidate". This does not affect compiling.
+%%begin novalidate
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtx}
+
+\usepackage[american]{babel}
+\usepackage{csquotes}
+
+\usepackage[protrusion=false]{microtype} % keep punctuation inside the 1-inch margins
+\usepackage{etoolbox}
+
+\usepackage[margin=1in]{geometry}
+%\usepackage{showframe} % uncomment to inspect page layout
+\usepackage[doublespacing]{setspace}
+\setstretch{1.9} % same line distance as Word's double spacing (27.6 pt);
+                 % comment out for LaTeX's tighter double spacing (24 pt)
+
+\usepackage[round,longnamesfirst,sort]{natbib}
+\bibliographystyle{aomlike}
+\setcitestyle{notesep={: }}
+\setlength\bibhang{0.5in}
+\renewcommand{\bibsection}{}
+\makeatletter
+% AOM/APA: use "&" between authors in parenthetical citations and "and" in
+% narrative ones. The bst joins the final author with \harvardand; we make it
+% \protected so it survives into the .aux unexpanded, then natbib renders every
+% author string through \NAT@nmfmt where \ifNAT@swa is true for \citep
+% (parenthetical) and false for \citet (narrative). The \harvardand switch must
+% come before \NAT@up so the latter stays adjacent to #1 (the \Cite* variants
+% make \NAT@up a one-argument macro).
+\protected\def\harvardand{and}
+\renewcommand\NAT@nmfmt[1]{{\ifNAT@swa\def\harvardand{\&}\fi\NAT@up#1}}
+% AOM: repeat the year for same-year works: (Lee, 2000a, 2000b), not (2000a,b).
+% The letter is kept as part of the year, so natbib does not shorten it.
+\let\aom@parsedate\NAT@parse@date
+\def\NAT@parse@date#1#2#3#4#5#6@@{%
+    \aom@parsedate#1#2#3#4#5#6@@%
+    \protected@edef\NAT@year{\NAT@year\NAT@exlab}%
+    \let\NAT@exlab\@empty
+}
+\makeatother
+
+\usepackage{titling}
+\pretitle{
+    \pagenumbering{gobble}\setcounter{page}{0}
+    \centering\large\bfseries
+}
+\posttitle{
+    \par
+}
+\preauthor{
+    \begin{singlespace}
+        \centering\normalsize
+        \begin{tabular}[t]{c}
+}
+\postauthor{
+        \end{tabular}
+        \par
+    \end{singlespace}
+}
+\makeatletter
+\newcommand{\insertthanks}{\@thanks}
+\makeatother
+\predate{
+    \begin{center}\normalsize
+    \textbf{\textit{Last update:}}
+}
+\postdate{
+    \par\end{center}
+    \insertthanks\emptythanks\clearpage
+    \pagenumbering{arabic}
+    \insertsubid
+    \begin{center}{\textbf{\mytitle}}\end{center}
+    \par\insertabstract\clearpage
+    \begin{center}{\textbf{\mytitle}}\end{center}
+    \vspace*{-0.5\baselineskip}
+}
+
+% Conference version: page 1 = submission ID, title, abstract, keywords.
+\newcommand{\makeconferencetitle}{%
+    \pagenumbering{arabic}%
+    \insertsubid
+    \begin{center}\textbf{\mytitle}\end{center}
+    \par\insertabstract\clearpage
+    \begin{center}\textbf{\mytitle}\end{center}
+    \vspace*{-0.5\baselineskip}%
+}
+
+\usepackage[max3]{authblk}
+
+\raggedright
+\raggedbottom
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+
+\usepackage{enumitem}
+\setlist{nosep,labelindent=\parindent,leftmargin=*}
+
+\usepackage{titlecaps}
+\Addlcwords{a abaft about above afore after along amid among an apud as aside at atop below but by circa down for from given in into lest like mid midst minus near next of off on onto out over pace past per plus pro qua round sans save since than thru till times to under until unto up upon via vice with worth the and nor or yet so}
+
+\setcounter{secnumdepth}{0}
+
+\usepackage[compact]{titlesec}
+\titleformat{\section}
+    {\singlespacing\filcenter\normalfont\bfseries\uppercase}{\thesection}{0em}{}
+\titleformat{\subsection}
+    {\singlespacing\normalfont\bfseries}{\thesubsection}{0em}{\titlecap}
+\titleformat{\subsubsection}[runin]
+    {\normalfont\bfseries\itshape}{\thesubsubsection}{0em}{\hspace*{\parindent}}[.]
+%\titlespacing*{\section}{0pt}{*0}{0pt}
+%\titlespacing*{\subsection}{0pt}{*0}{0pt}
+%\titlespacing*{\subsubsection}{0pt}{*0}{0.2\parindent}
+
+\renewenvironment*{abstract}[1][<add keywords>]
+    {\def\keywords{#1}
+     \vspace*{2ex}\centerline{\textbf{ABSTRACT}}\vspace*{0.8ex}}
+    {\\[0.5\baselineskip]\noindent\textbf{Keywords:} \keywords}
+
+\newcommand{\theabstract}[2][<add keywords>]{%
+    \newcommand{\insertabstract}{%
+        \begin{abstract}[#1]
+            {#2}
+        \end{abstract}%
+    }%
+}
+
+\usepackage{ntheorem}
+\theoremstyle{plain}
+\theoremheaderfont{\normalfont\itshape}
+\theorembodyfont{\itshape}
+\theoremnumbering{arabic}
+\theoremseparator{.}
+\theorempreskip{0\topsep}
+\theorempostskip{0\topsep}
+\theoremindent\parindent
+\theoremrightindent\parindent
+\theoremsymbol{}
+\theoremprework{\singlespacing}
+\theorempostwork{}
+
+\newtheorem{hypothesis}{Hypothesis}
+\makeatletter
+\newcounter{subhypothesis}
+\let\savedc@hypothesis\c@hypothesis
+\newcommand{\subhypothesis}{%
+    \setcounter{subhypothesis}{0}%
+    \stepcounter{hypothesis}%
+    \edef\saved@hypothesis{\thehypothesis}%
+    \let\c@hypothesis\c@subhypothesis
+    \renewcommand{\thehypothesis}{\saved@hypothesis\alph{hypothesis}}%
+}
+\newcommand{\normhypothesis}{%
+    \let\c@hypothesis\savedc@hypothesis
+    \renewcommand\thehypothesis{\arabic{hypothesis}}%
+}
+\makeatother
+
+\usepackage{fancyhdr}
+\setlength{\headheight}{14.5pt}
+\newcommand{\submissionid}[1]{%
+    \newcommand{\insertsubid}{%
+        \thispagestyle{fancy}%
+        \renewcommand{\headrulewidth}{0pt}%
+        \fancyhead[L]{}%
+        \fancyhead[R]{Submission ID: {#1}}%
+    }%
+}
+
+\usepackage{pdflscape}
+\usepackage{graphicx}
+\usepackage[skip=\topsep,labelsep=newline]{caption}
+\captionsetup{figurename=FIGURE,tablename=TABLE}
+\captionsetup[figure]{font=bf}
+\captionsetup[table]{font=bf}
+
+\usepackage[nolists,tablesfirst]{endfloat}
+
+\makeatletter
+% In-text marker left where a deferred float originally appeared.
+\newcommand{\aom@floatmarker}[2]{%
+    \begin{singlespace}\centering
+    ------------------------------------\\*
+    Insert #1 #2\ about here\\*
+    ------------------------------------
+    \end{singlespace}%
+}
+\renewcommand{\figureplace}{\aom@floatmarker{Figure}{\thepostfigure}}
+\renewcommand{\tableplace}{\aom@floatmarker{Table}{\theposttable}}
+\makeatother
+
+\newenvironment{lfigure}[1][h]{
+    \begin{landscape}
+        \begin{figure}[#1]
+}{
+        \end{figure}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{lfigure}{figure}
+
+\newenvironment{ltable}[1][h]{
+    \begin{landscape}
+        \begin{table}[#1]
+}{
+        \end{table}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{ltable}{table}
+
+% AOM asks for 12-point type and lists no exceptions, so the conference
+% version keeps figure notes and footnotes at 12 point.
+\ifanonymous
+    \newcommand{\aomnotefont}{normalsize}
+    \renewcommand{\footnotesize}{\normalsize}
+\else
+    \newcommand{\aomnotefont}{small}
+\fi
+\newcommand\figurenote[2][width=\linewidth]{
+    \captionsetup{#1,font=\aomnotefont}
+    \caption*{\textit{Notes:} {#2}}
+}
+
+\newenvironment{addfigure}[4]{
+    \begin{figure}[h]
+        \centering
+        \caption{#3}
+        \begin{minipage}{#1}
+            \includegraphics[width=\textwidth]{#2}
+            \figurenote{#4}
+}{
+        \end{minipage}
+    \end{figure}
+}
+\DeclareDelayedFloatFlavor{addfigure}{figure}
+
+\newenvironment{addlfigure}[4]{
+    \begin{landscape}
+        \begin{addfigure}{#1}{#2}{#3}{#4}%
+}{%
+        \end{addfigure}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{addlfigure}{figure}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{threeparttable}
+%\AtBeginEnvironment{threeparttable}{\normalsize}
+%\AtBeginEnvironment{tablenotes}{\footnotesize}
+\makeatletter
+\newcommand{\aom@tablenote}[2]{%
+    \begin{tablenotes}[para,flushleft]
+        \item \textit{#1:} {#2}
+    \end{tablenotes}%
+}
+\newcommand{\tablenote}{\aom@tablenote{Notes}}
+\newcommand{\tablesource}{\aom@tablenote{Source}}
+\makeatother
+
+\def\sym#1{\ifmmode^{#1}\else\(^{#1}\)\fi}
+\newcommand{\starlegend}{%
+    \vspace*{0.25\baselineskip}%
+    \setlength{\tabcolsep}{1pt}%
+    \begin{tabular}{rl}
+        \sym{\dagger} & \(p<.10\)\\
+        \sym{*}       & \(p<.05\)\\
+        \sym{**}      & \(p<.01\)\\
+        \sym{***}     & \(p<.001\)
+    \end{tabular}%
+}
+
+\newenvironment{tptable}[1][h]{
+    \begin{table}[#1]
+        \centering
+        \begin{threeparttable}[b]
+}{
+        \end{threeparttable}
+    \end{table}
+}
+\newenvironment{ltptable}[1][h]{
+    \begin{landscape}
+        \begin{tptable}[#1]
+}{
+        \end{tptable}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{tptable}{table}
+\DeclareDelayedFloatFlavor{ltptable}{table}
+
+\newcommand{\clearendfloats}{
+    \clearpage
+    \processdelayedfloats
+    \clearpage
+}
+\newcommand{\resetfloatcounters}{
+    \setcounter{posttable}{0}
+    \setcounter{table}{0}
+    \setcounter{postfigure}{0}
+    \setcounter{figure}{0}
+}
+\makeatletter
+\preto{\appendix}{
+    \efloat@restorefloats % disables endfloat!
+}
+\appto{\appendix}{
+    \clearendfloats
+
+    \pretocmd{\section}{
+        \clearendfloats
+        \resetfloatcounters
+    }{}{}
+
+    \setcounter{secnumdepth}{1}
+
+    \titleformat{\section}
+        {\singlespacing\filcenter\normalfont\bfseries\uppercase}
+        {APPENDIX \thesection:}{0.5em}{}
+
+    % Appendix tables and figures are numbered per section (e.g., A1, B2):
+    \renewcommand{\theposttable}{\Alph{section}\arabic{posttable}}
+    \renewcommand{\thetable}{\Alph{section}\arabic{table}}
+    \renewcommand{\thepostfigure}{\Alph{section}\arabic{postfigure}}
+    \renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+    \resetfloatcounters
+}
+\makeatother
+
+\newcommand{\invisiblesection}[1]{%
+    \refstepcounter{section}%
+    \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+    \sectionmark{#1}%
+}
+
+\usepackage[hidelinks]{hyperref}
+\newcommand{\email}[1]{\href{mailto:#1}{\textit{e-mail: #1}}}
+
+%%end novalidate
+
+% ===== FILL IN ===========================================================
+
+% Type the title in Title Case, exactly as you enter it in the Submission
+% Center: major words capitalized, prepositions and conjunctions lowercase.
+\def\mytitle{Your Paper Title in Title Case}
+
+% Submission ID assigned by the AOM Submission Center:
+\submissionid{00000}
+
+\theabstract[keyword1, keyword2, keyword3]{%
+    Your abstract goes here.%
+}
+
+% Author details: printed ONLY in the journal version (\anonymousfalse).
+% They stay in this source file, so upload the PDF to AOM, never the .tex.
+\title{\mytitle\thanks{Acknowledgments go here.}}
+\author{\uppercase{First Author}}
+\affil{
+    University\\
+    Street\\
+    City, State, Zip Code\\
+    Tel: (000) 000-0000\\
+    \email{first@example.edu}
+}
+\author{\uppercase{Second Author}}
+\affil{
+    University\\
+    Street\\
+    City, State, Zip Code\\
+    Tel: (000) 000-0000\\
+    \email{second@example.edu}
+}
+\date{\today}
+
+% ===== MANUSCRIPT ========================================================
+
+\begin{document}
+
+\ifanonymous
+    \makeconferencetitle
+\else
+    \maketitle
+\fi
+
+\invisiblesection{Introduction} % AOM style: no heading above the introduction
+
+Start your introduction here. This is a narrative citation of \citet{doi:10.5465/amj.2007.28166119}, and this is a parenthetical one \citep{doi:10.5465/amj.2013.4001, doi:10.5465/amj.2007.24160888}. To give a page number, write \citep[32]{doi:10.5465/amj.2007.24160888}.
+
+\section{Theory and Hypotheses}
+
+Text of the section.
+
+\subsection{First Theme}
+
+Text leading to the first hypothesis.
+
+\begin{hypothesis}
+State the hypothesis in the present tense.
+\end{hypothesis}
+
+Text leading to a pair of related hypotheses.
+
+\subhypothesis
+\begin{hypothesis}
+State the first of the pair.
+\end{hypothesis}
+\begin{hypothesis}
+State the second of the pair.
+\end{hypothesis}
+\normhypothesis
+
+\subsection{Second Theme}
+
+Text of the section.
+
+\section{Methods}
+
+\subsection{Sample and Data}
+
+Text of the section.\footnote{Footnotes appear at the bottom of the page.}
+
+\subsection{Measures}
+
+\subsubsection{Dependent variable}
+Text runs on from a third-level heading.
+
+\subsubsection{Independent variable}
+Use second- and third-level headings in sets of two or more.
+
+\section{Results}
+
+Table~\ref{tab:results} reports the results, and Figure~\ref{fig:model} shows the model. Both are moved to the end of the paper automatically.
+
+\begin{tptable}
+    \caption{Title of the Table}\label{tab:results}
+    \begin{tabular}{lcc}
+        \toprule
+        Variable    & Model 1 & Model 2 \\
+        \midrule
+        Predictor   & 0.00    & 0.00 \\
+        Control     & 0.00    & 0.00 \\
+        \bottomrule
+    \end{tabular}
+    \tablenote{Define abbreviations here.}
+\end{tptable}
+
+% Replace example-image-a with your own image file:
+\begin{addfigure}{0.6\linewidth}{example-image-a}{Title of the Figure\label{fig:model}}{Explain the figure here.}
+\end{addfigure}
+
+\section{Discussion}
+
+Text of the section.
+
+\newpage
+
+\section{References}
+
+\begin{singlespace}
+    \bibliography{references}
+\end{singlespace}
+
+% Appendices come last. Delete everything from here to \end{document} if you
+% have none.
+\appendix
+
+\section{Title of the Appendix}\label{app:first}
+
+Text of the appendix. Tables and figures here are numbered A1, A2, and so on.
+
+\end{document}

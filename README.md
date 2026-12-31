@@ -1,2 +1,113 @@
-# AOM2027_LaTeX_template
-AOM 2027 conference paper template (unofficial)
+# LaTeX template for AOM 2027 Annual Meeting papers
+
+An **unofficial** LaTeX template for paper submissions to the 87th Annual Meeting
+of the Academy of Management (AOM 2027, Vienna). It is set up for blind review:
+the first page carries the submission ID, title, abstract and keywords, and no
+author details.
+
+It adapts [Gorkem Aksaray's AOM-LaTeX-template](https://github.com/gaksaray/AOM-LaTeX-template),
+which targets AOM journals and opens with an author page.
+
+> This project is not affiliated with or endorsed by the Academy of Management.
+> Check the [current guidelines](https://www.aom.org/events/annual-meeting/submitting/submission-guidelines/)
+> before you submit. Papers that miss AOM's formatting rules are not reviewed.
+
+**Deadline:** Tuesday, 12 January 2027, 17:00 Eastern Time (UTC-5).
+
+## Quick start
+
+**Overleaf**
+
+1. On GitHub, choose **Code > Download ZIP**.
+2. In Overleaf, choose **New Project > Upload Project** and select the ZIP.
+3. Open `main.tex` and click **Recompile**.
+
+**On your computer** (TeX Live or MiKTeX)
+
+```sh
+latexmk -pdf main.tex
+```
+
+Then, in `main.tex`:
+
+1. Go to `FILL IN` and set the title, submission ID, abstract and keywords.
+2. Replace the skeleton text with your paper, and add your sources to `references.bib`.
+3. Go through [CHECKLIST.md](CHECKLIST.md) before you submit.
+
+Upload the **PDF** to AOM, not the `.tex` file, which can hold author details.
+
+## Settings
+
+Both are at the top of `main.tex`.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `\anonymoustrue` / `\anonymousfalse` | `\anonymoustrue` | Conference version without an author page, or journal version with one |
+| `\AtBeginDocument{\renewcommand{\efloatseparator}{}}` | Off (commented out) | Lets several tables or figures share a page at the end of the paper |
+
+The first setting removes only the author page. Check your own text for anything
+that identifies you, such as self-citations, footnotes, and links to your data,
+code or GitHub account.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `main.tex` | The template: settings, setup and a short skeleton paper |
+| `references.bib` | Sample references; replace them with yours |
+| `aomlike.bst` | AOM reference style; no need to edit |
+| `CHECKLIST.md` | The 2027 rules, one by one, with sources |
+| `example.pdf` | What the unedited template produces |
+| `LICENSE` | GPL-3.0 |
+
+## Formatting
+
+- US Letter, 1-inch margins, 12-point Times New Roman equivalent (TeX Gyre Termes)
+- Double spacing that matches Word's
+- Submission ID at the top right of page 1, and every page numbered
+- AOM's three heading levels, and numbered, indented hypotheses
+- Tables, then figures, moved after the references, with "Insert Table 1 about here" markers
+- Appendices last, with their own numbering (Table A1, Figure B1)
+
+## Writing references
+
+- **Book titles** print as typed. Capitalize only the first word and the first word after a colon.
+- **Article titles** are lowercased automatically. Protect names with braces: `{US} firms`.
+- **Issue numbers:** fill in `number` only if every issue of the journal starts at page 1.
+- **Web pages:** use `@misc` with `url`, and put the access date in `note`.
+- **Articles without an author:** use `@article` without `author`, and put the date in `month`, such as `month = {October 19}`.
+
+## Changes from the original
+
+Based on the version of 25 October 2026.
+
+`main.tex`
+
+- Conference first page without author details, and a switch between the two versions
+- 12-point figure notes and footnotes in the conference version
+- Line spacing that matches Word's double spacing
+- Punctuation kept inside the margins
+- Citations in one pair of parentheses sorted alphabetically
+- Same-year citations printed as (Lee, 2000a, 2000b), not (Lee, 2000a,b)
+- Title printed as typed, without automatic title case
+- Setting for several tables or figures per page moved to the top
+- Overleaf's false code-check warnings switched off for the setup code
+- Filler text replaced by a short skeleton
+
+`aomlike.bst`
+
+- `@misc` entries print the `url` field
+- Articles without an author start with the name of the periodical
+
+## Known limits
+
+- The PDF names its font "TeX Gyre Termes", not "Times New Roman". Whether AOM's
+  automatic check reads font names is not known, so upload a draft early.
+- Covers papers only, not symposium, PDW or caucus proposals.
+
+## Credits and license
+
+- Original template and `aomlike.bst`: [Gorkem Aksaray](https://github.com/gaksaray)
+- AOM 2027 version: [Yihong Liu](https://github.com/liu-yihong)
+
+Released under the [GNU General Public License v3.0](LICENSE), like the original.
