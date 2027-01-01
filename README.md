@@ -130,6 +130,7 @@ Layout (`aom2027.sty`)
 - Line spacing that matches Word's double spacing
 - Punctuation kept inside the margins
 - Long table titles centered
+- "Insert Table 1 about here" markers with dashed lines, as in AOM's sample paper
 - Citations in one pair of parentheses sorted alphabetically
 - Same-year citations printed as (Lee, 2000a, 2000b), not (Lee, 2000a,b)
 - Title printed as typed, without automatic title case

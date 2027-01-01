@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 v1.3 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.4 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -240,11 +240,15 @@
 \fi
 
 % In-text marker left where a deferred float originally appeared.
+% The hyphens are boxed one by one; typed in a row, LaTeX joins them into a
+% solid line. AOM's Style Guide and sample paper show dashed lines.
+\newcommand{\aom@dashes}{%
+    \leavevmode\hbox to 2.3in{\cleaders\hbox{\kern0.4pt-\kern0.4pt}\hfill}}
 \newcommand{\aom@floatmarker}[2]{%
     \begin{singlespace}\centering
-    ------------------------------------\\*
+    \aom@dashes\\*
     Insert #1 #2\ about here\\*
-    ------------------------------------
+    \aom@dashes
     \end{singlespace}%
 }
 \renewcommand{\figureplace}{\aom@floatmarker{Figure}{\thepostfigure}}
