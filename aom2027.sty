@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 v1.6 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.7 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -49,12 +49,13 @@
             Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
             ItalicFont=*-italic, BoldItalicFont=*-bolditalic]%
     }
-    % Numbers in math use the text font.
+    % Numbers and decimal points in math use the text font.
     \DeclareSymbolFont{aomdigits}{TU}{\rmdefault}{m}{n}
     \SetSymbolFont{aomdigits}{bold}{TU}{\rmdefault}{b}{n}
     \@tfor\aom@digit:=0123456789\do{%
         \expandafter\DeclareMathSymbol\expandafter{\aom@digit}%
             {\mathalpha}{aomdigits}{\expandafter`\aom@digit}}
+    \DeclareMathSymbol{.}{\mathord}{aomdigits}{`.}
 \else
     \RequirePackage[utf8]{inputenc}
     \RequirePackage[T1]{fontenc}
@@ -331,19 +332,28 @@
 % \begin{drawfigure}{width}{title}{note} drawing \end{drawfigure}
 % For figures drawn in LaTeX, such as TikZ and pgfplots.
 \newenvironment{drawfigure}[3]{%
-    \def\aom@drawnote{\figurenote{#3}}%
+    \def\aom@drawnote{%
+        \ifstrempty{#3}{}{\par\vspace{0.5\baselineskip}\figurenote{#3}}}%
     \begin{figure}[h]
         \centering
         \caption{#2}
         \begin{minipage}{#1}
             \centering
 }{%
-            \par\vspace{0.5\baselineskip}%
             \aom@drawnote
         \end{minipage}
     \end{figure}
 }
 \DeclareDelayedFloatFlavor{drawfigure}{figure}
+
+\newenvironment{drawlfigure}[3]{%
+    \begin{landscape}
+        \begin{drawfigure}{#1}{#2}{#3}%
+}{%
+        \end{drawfigure}
+    \end{landscape}
+}
+\DeclareDelayedFloatFlavor{drawlfigure}{figure}
 
 \RequirePackage{booktabs}
 \RequirePackage{multirow}

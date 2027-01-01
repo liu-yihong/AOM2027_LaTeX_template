@@ -7,7 +7,7 @@
 ]
     % Boxes
     \node[box] (x) {Team\\diversity};
-    \node[box, right=8.5cm of x] (y) {Team\\performance};
+    \node[box, right=8cm of x] (y) {Team\\performance};
     \coordinate (mid) at ($(x.east)!.55!(y.west)$);
     \node[box, above=1.6cm of mid] (m1) {Task\\complexity};
     \node[box, below=1.6cm of mid] (m2) {Team\\tenure};

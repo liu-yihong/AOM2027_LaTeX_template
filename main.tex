@@ -1,8 +1,8 @@
 % !TEX program = xelatex
 % AOM 2027 Annual Meeting paper (unofficial template)
 % https://github.com/liu-yihong/AOM2027_LaTeX_template
-% Compile with XeLaTeX to get the real Times New Roman (Overleaf: set the
-% compiler in the project's settings). pdfLaTeX works too, with a Times clone.
+% Compile with XeLaTeX or LuaLaTeX to get Times New Roman (Overleaf: set the
+% compiler in the project's settings). pdfLaTeX only gives a similar font.
 % The layout is defined in aom2027.sty. License: GPL-3.0 (see LICENSE).
 
 \documentclass[12pt,letterpaper]{article} % or a4paper; AOM accepts both
@@ -44,7 +44,8 @@
 \aidisclosure{%
     [Model and version] was used for [purpose] in [stage of the research].
     No AI tools were used in the other stages. The authors reviewed, verified,
-    and accepted all AI-involved output.
+    and accepted all AI-involved output, and acknowledge that AI models can show
+    bias, errors, and gaps in knowledge.
 }
 
 % Printed only with the journal option. Upload the PDF to AOM, not this file.
@@ -216,7 +217,7 @@ Each appendix starts with \verb|\section|. Tables and figures in an appendix sta
         \texttt{\string\references}      & Reference list                     \\
         \texttt{tptable}, \texttt{ltptable}     & Table, portrait or landscape  \\
         \texttt{addfigure}, \texttt{addlfigure} & Image file, portrait or landscape \\
-        \texttt{drawfigure}              & Figure drawn in LaTeX \\
+        \texttt{drawfigure}, \texttt{drawlfigure} & Drawing, portrait or landscape \\
         \bottomrule
     \end{tabular}
     \tablenote{Commands start with a backslash; the last three rows are environments.}

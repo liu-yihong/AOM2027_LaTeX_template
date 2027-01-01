@@ -25,7 +25,7 @@ AOM says papers that miss the formatting rules are not reviewed.
 | [ ] | 1 | 40 pages at most, including title page, figures, tables, appendices and references | C p.12, G | YOU | Check the page count of the final PDF |
 | [ ] | 2 | US Letter (8.5 x 11 in) or A4 paper | C p.12, G | OK: Letter | For A4, change letterpaper to a4paper in main.tex |
 | [ ] | 3 | 1-inch (2.5 cm) margins | C p.12, G | OK | Check that wide tables, equations and URLs do not stick out |
-| [ ] | 4 | Times New Roman or Calibri | C p.12, G | OK with XeLaTeX where the font is installed, as on Overleaf | Compile with XeLaTeX and check the PDF's fonts; see note 1 |
+| [ ] | 4 | Times New Roman or Calibri | C p.12, G | OK with XeLaTeX or LuaLaTeX where the font is installed, as on Overleaf | Do not use pdfLaTeX; check the PDF's fonts; see note 1 |
 | [ ] | 5 | 12-point type | C p.12, G | OK for text, references, captions, notes and footnotes | Avoid \small and similar in tables; do not scale drawings; see note 2 |
 | [ ] | 6 | Double-spaced (references may be single-spaced) | C p.12, G | OK: same line distance as Word | |
 | [ ] | 7 | Submission ID in the header, upper right, on the first page | C p.12, p.23, G | OK: position | Replace 00000 in \submissionid with your ID |
@@ -102,3 +102,7 @@ abstract, authors and file cannot change.
    and editing. If it was, name the model and its purpose, and confirm that you
    reviewed, verified and accepted the output. The policy lists no exemption for
    language editing, and does not say whether to state that no AI was used.
+   The policy also asks authors to check AI-generated content and citations, list
+   the sources used to generate them, check for plagiarism, acknowledge in the
+   manuscript that models can show bias, errors and gaps in knowledge, and cite
+   AI use in the format of the Chicago Manual of Style.

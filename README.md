@@ -21,7 +21,8 @@ which targets AOM journals and opens with an author page.
 
 1. On GitHub, choose **Code > Download ZIP**.
 2. In Overleaf, choose **New Project > Upload Project** and select the ZIP.
-3. In the project's settings, set the compiler to **XeLaTeX**.
+3. In the project's settings, set the compiler to **XeLaTeX** or **LuaLaTeX**, not
+   pdfLaTeX (see [Compiler and font](#compiler-and-font)).
 4. Open `main.tex` and click **Recompile**.
 
 **On your computer** (TeX Live or MiKTeX)
@@ -30,9 +31,7 @@ which targets AOM journals and opens with an author page.
 latexmk -xelatex main.tex
 ```
 
-XeLaTeX and LuaLaTeX use the real Times New Roman if it is installed, as on
-Overleaf. Otherwise, and with pdfLaTeX, the template uses TeX Gyre Termes, a
-Times clone.
+Or use `-lualatex` in place of `-xelatex`.
 
 For A4 paper, change `letterpaper` to `a4paper` in the first line of code.
 
@@ -44,9 +43,24 @@ Then, in `main.tex`:
 
 The sample text is itself a guide: it explains headings, hypotheses, citations,
 tables, figures and appendices, and shows each one. [example.pdf](example.pdf)
-is the result, compiled on Overleaf with XeLaTeX and Times New Roman.
+is the result, compiled on Overleaf with Times New Roman.
 
 Upload the **PDF** to AOM, not the source files, which can hold author details.
+
+## Compiler and font
+
+**Use XeLaTeX or LuaLaTeX to get Times New Roman.** AOM's Style Guide asks for
+that font and does not accept "Times". pdfLaTeX only gives a similar font.
+
+| Compiler | Font in the PDF | Notes |
+|---|---|---|
+| XeLaTeX | Times New Roman | Faster; good while writing |
+| LuaLaTeX | Times New Roman | Slower; semicolons copy correctly from the PDF, so good for the final version |
+| pdfLaTeX | TeX Gyre Termes, a Times clone | Not recommended for submission |
+
+Times New Roman must be installed. It is on Overleaf, and usually on Windows and
+macOS. If it is missing, the template uses TeX Gyre Termes and shows a warning.
+To be sure, check the list of fonts in the PDF's properties.
 
 ## Options
 
@@ -100,7 +114,7 @@ your data, code or GitHub account.
 - Keep `\end{tptable}`, `\end{addfigure}` and `\end{drawfigure}` on a line of their own.
 - Use `\sym{*}` for significance stars, and `\starlegend` below a table note for a full legend.
 - Leave the last argument of `addfigure` or `drawfigure` empty if the figure needs no note.
-- Use `addfigure` for image files and `drawfigure` for figures drawn in LaTeX.
+- Use `addfigure` for image files and `drawfigure` for figures drawn in LaTeX. For a landscape page, use `addlfigure` or `drawlfigure`.
 - `main.tex` loads TikZ for diagrams and pgfplots for data plots. Delete those lines if you do not need them.
 - To plot your own results, save them as a CSV file in `figures/` and adapt `interaction.tikz`.
 - Change the measurements of a drawing rather than scaling it, so the labels stay at 12 point.
@@ -121,7 +135,7 @@ Structure and content
 - Setup moved from the main file into `aom2027.sty`, with options and short
   commands such as `\papertitle` and `\references`
 - New sample paper, references, table and figures
-- `drawfigure` for figures drawn with TikZ or pgfplots
+- `drawfigure` and `drawlfigure` for figures drawn with TikZ or pgfplots
 
 Layout (`aom2027.sty`)
 
@@ -153,7 +167,7 @@ Layout (`aom2027.sty`)
 ## Known limits
 
 - Whether AOM's automatic check reads font names is not known. Compile with
-  XeLaTeX where Times New Roman is installed, and upload a draft early.
+  XeLaTeX or LuaLaTeX to get Times New Roman, and upload a draft early.
 - Covers papers only, not symposium, PDW or caucus proposals.
 
 ## Credits and license
