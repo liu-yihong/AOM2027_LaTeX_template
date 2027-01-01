@@ -9,6 +9,7 @@ differs from AOM's own pages, follow AOM. Sources:
 
 - [C] 2027 Call for Submissions: https://www.aom.org/wp-content/uploads/2026/11/2027_Call_for_Submissions.pdf
 - [G] Submission Guidelines: https://www.aom.org/events/annual-meeting/submitting/submission-guidelines/
+- [A] AOM AI Policy: https://www.aom.org/publications/journals/publishing-with-aom/aom-artificial-intelligence-policy/
 - [F] Annual Meeting FAQs: https://www.aom.org/events/annual-meeting/annual-meeting-faqs/
 - [S] AOM Style Guide: https://www.aom.org/publications/journals/publishing-with-aom/author-and-reviewer-resources/author-resources/author-resources-editorial-style-guides/
 
@@ -31,45 +32,46 @@ AOM says papers that miss the formatting rules are not reviewed.
 | [ ] | 8 | Pages numbered | C p.12, G | OK: every page, from 1 | |
 | [ ] | 9 | Title in Title Case, not all capitals; prepositions and conjunctions lowercase | C p.12, p.23, G | YOU | The title prints exactly as you type it |
 | [ ] | 10 | No author-identifying information in the file, including acknowledgments | C p.12, p.23, G | OK: no author page; PDF author field empty | Check self-citations, footnotes, links to your data or code; see note 6 on images |
-| [ ] | 11 | One document, in PDF, DOC/DOCX or RTF | C p.12, G | OK: one PDF | Upload the PDF, not the .tex |
-| [ ] | 12 | File is virus-free | C p.12, G | YOU | Scan before uploading |
-| [ ] | 13 | Figures, tables, appendices and references follow the AOM Style Guide | C p.12, G | See section B | |
+| [ ] | 11 | AI use disclosed on the first page: the model and its purpose | A | OK: place on page 1 | Fill in \aidisclosure; see note 7 |
+| [ ] | 12 | One document, in PDF, DOC/DOCX or RTF | C p.12, G | OK: one PDF | Upload the PDF, not the .tex |
+| [ ] | 13 | File is virus-free | C p.12, G | YOU | Scan before uploading |
+| [ ] | 14 | Figures, tables, appendices and references follow the AOM Style Guide | C p.12, G | See section B | |
 
 ## B. AOM Style Guide points
 
 | Done | # | Requirement | Template | What you still do |
 |---|---|---|---|---|
-| [ ] | 14 | Three heading levels, bold, unnumbered, 1.5 spacing: centered capitals; flush-left title case; indented italic run-in | OK | Type level 2 in title case; do not skip levels; use level 2 and 3 headings in sets of two or more |
-| [ ] | 15 | Hypotheses numbered, indented, italic, single-spaced | OK | Write them in the present tense |
-| [ ] | 16 | Order: text, references, tables, figures, appendices | OK | See note 5 on several per page |
-| [ ] | 17 | "Insert Table 1 about here" markers in the text | OK | Introduce each table and figure in a sentence |
-| [ ] | 18 | Tables: two decimal places, a heading on every column, abbreviations defined | YOU | |
-| [ ] | 19 | Appendices labeled APPENDIX A, B...; their tables A1, B1... | OK | Give each a descriptive title |
-| [ ] | 20 | Footnotes at the bottom of the page, not endnotes | OK | |
-| [ ] | 21 | Citations: author-year, alphabetical order, "&" inside parentheses, et al. rules | OK | |
-| [ ] | 22 | Reference list alphabetical, unnumbered, AOM format | OK for the types in the Style Guide | Fill in complete fields; type book titles in sentence case; put braces around the first word after a long dash |
-| [ ] | 23 | Issue number only if every issue of the journal starts on page 1 | YOU | Otherwise delete the number field in references.bib |
+| [ ] | 15 | Three heading levels, bold, unnumbered, 1.5 spacing: centered capitals; flush-left title case; indented italic run-in | OK | Type level 2 in title case; do not skip levels; use level 2 and 3 headings in sets of two or more |
+| [ ] | 16 | Hypotheses numbered, indented, italic, single-spaced | OK | Write them in the present tense |
+| [ ] | 17 | Order: text, references, tables, figures, appendices | OK | See note 5 on several per page |
+| [ ] | 18 | "Insert Table 1 about here" markers in the text | OK | Introduce each table and figure in a sentence |
+| [ ] | 19 | Tables: two decimal places, a heading on every column, abbreviations defined | YOU | |
+| [ ] | 20 | Appendices labeled APPENDIX A, B...; their tables A1, B1... | OK | Give each a descriptive title |
+| [ ] | 21 | Footnotes at the bottom of the page, not endnotes | OK | |
+| [ ] | 22 | Citations: author-year, alphabetical order, "&" inside parentheses, et al. rules | OK | |
+| [ ] | 23 | Reference list alphabetical, unnumbered, AOM format | OK for the types in the Style Guide | Fill in complete fields; type book titles in sentence case; put braces around the first word after a long dash |
+| [ ] | 24 | Issue number only if every issue of the journal starts on page 1 | YOU | Otherwise delete the number field in references.bib |
 
 ## C. Eligibility
 
 | Done | # | Requirement | Source |
 |---|---|---|---|
-| [ ] | 24 | Not published or accepted for publication anywhere | C p.6, p.12, G |
-| [ ] | 25 | Not presented at an earlier AOM Annual Meeting, unless significantly changed | C p.6, p.12, G |
-| [ ] | 26 | If under review elsewhere, it will not appear in print or online before the meeting | C p.6, p.12, G |
-| [ ] | 27 | One primary division or interest group (a secondary one is optional) | C p.7, p.12, G |
-| [ ] | 28 | No author is on more than three scholarly submissions (papers and symposia) | C p.7-8 |
+| [ ] | 25 | Not published or accepted for publication anywhere | C p.6, p.12, G |
+| [ ] | 26 | Not presented at an earlier AOM Annual Meeting, unless significantly changed | C p.6, p.12, G |
+| [ ] | 27 | If under review elsewhere, it will not appear in print or online before the meeting | C p.6, p.12, G |
+| [ ] | 28 | One primary division or interest group (a secondary one is optional) | C p.7, p.12, G |
+| [ ] | 29 | No author is on more than three scholarly submissions (papers and symposia) | C p.7-8 |
 
 ## D. In the Submission Center
 
 | Done | # | Step | Source |
 |---|---|---|---|
-| [ ] | 29 | Start the submission early to get your ID, then add it to the paper and recompile | C p.12 |
-| [ ] | 30 | Enter all authors in the system (not in the file) | C p.12, G |
-| [ ] | 31 | Title and abstract in the system match the PDF | C p.23 |
-| [ ] | 32 | Enter the number of authors and pages | G |
-| [ ] | 33 | Click "view" and check the converted PDF | C p.12, p.23, G |
-| [ ] | 34 | Acknowledge the checklist and FINALIZE; unfinalized papers are not reviewed | C p.23 |
+| [ ] | 30 | Start the submission early to get your ID, then add it to the paper and recompile | C p.12 |
+| [ ] | 31 | Enter all authors in the system (not in the file) | C p.12, G |
+| [ ] | 32 | Title and abstract in the system match the PDF | C p.23 |
+| [ ] | 33 | Enter the number of authors and pages | G |
+| [ ] | 34 | Click "view" and check the converted PDF | C p.12, p.23, G |
+| [ ] | 35 | Acknowledge the checklist and FINALIZE; unfinalized papers are not reviewed | C p.23 |
 
 You can un-finalize and edit until the deadline. After it, the title,
 abstract, authors and file cannot change.
@@ -93,3 +95,10 @@ abstract, authors and file cannot change.
 6. **Images.** Photos and figures exported from other programs can carry your
    name in their file data. Remove it before adding them. The template leaves out
    the author data of PDF figures; it cannot clean image files such as JPEG.
+7. **AI use.** The Call and the Submission Guidelines do not mention this, but
+   AOM's AI policy covers Annual Meeting papers. It asks you to state, for each
+   stage of the research, whether AI was used: conceptualization, research
+   design, data preparation and analysis, presentation of results, and writing
+   and editing. If it was, name the model and its purpose, and confirm that you
+   reviewed, verified and accepted the output. The policy lists no exemption for
+   language editing, and does not say whether to state that no AI was used.

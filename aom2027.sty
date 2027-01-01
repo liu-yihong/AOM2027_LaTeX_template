@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 v1.5 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.6 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -138,7 +138,7 @@
     \pagenumbering{arabic}%
     \insertsubid
     \begin{center}\textbf{\mytitle}\end{center}
-    \par\insertabstract\clearpage
+    \par\insertabstract\insertaidisclosure\clearpage
     \begin{center}\textbf{\mytitle}\end{center}
     \vspace*{-0.5\baselineskip}%
 }
@@ -185,6 +185,21 @@
     \PackageWarningNoLine{aom2027}{No \string\paperabstract\space given}}
 \newcommand{\paperabstract}[1]{%
     \renewcommand{\insertabstract}{\begin{abstract}#1\end{abstract}}}
+
+% AOM's AI policy: Annual Meeting papers disclose AI use on the first page.
+% Journal papers do so in the cover letter and the acknowledgments instead, so
+% only the conference version prints this.
+\newcommand{\aom@aidisclosure}{}
+\newcommand{\aidisclosure}[1]{\renewcommand{\aom@aidisclosure}{#1}}
+\newcommand{\insertaidisclosure}{%
+    \ifdefempty{\aom@aidisclosure}{%
+        \PackageWarningNoLine{aom2027}{No \string\aidisclosure\space given.
+            AOM requires one on page 1 if you used AI}%
+    }{%
+        \vspace*{0.5\baselineskip}%
+        \noindent\textbf{AI Use Disclosure:} \aom@aidisclosure\par
+    }%
+}
 
 \RequirePackage[amsmath]{ntheorem}
 \theoremstyle{plain}

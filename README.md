@@ -38,7 +38,7 @@ For A4 paper, change `letterpaper` to `a4paper` in the first line of code.
 
 Then, in `main.tex`:
 
-1. Set the title, submission ID, keywords and abstract at the top.
+1. Set the title, submission ID, keywords, abstract and AI disclosure at the top.
 2. Replace the text with your paper, and put your sources in `references.bib`.
 3. Go through [CHECKLIST.md](CHECKLIST.md) before you submit.
 
@@ -80,6 +80,7 @@ your data, code or GitHub account.
 - US Letter or A4, 1-inch margins, 12-point Times New Roman
 - Double spacing that matches Word's
 - Submission ID at the top right of page 1, and every page numbered
+- AI use disclosure on page 1, as AOM's AI policy requires
 - AOM's three heading levels, and numbered, indented hypotheses
 - Tables, then figures, moved after the references, with "Insert Table 1 about here" markers
 - Appendices last, with their own numbering (Table A1, Figure B1)
@@ -126,6 +127,7 @@ Layout (`aom2027.sty`)
 
 - Real Times New Roman with XeLaTeX or LuaLaTeX
 - Conference first page without author details; author data never reaches the PDF
+- AI use disclosure on page 1 of the conference version
 - Journal version without page numbers or submission ID, as the Style Guide asks
 - Footnotes at the foot of the page, also on short pages
 - Headings with 1.5 spacing, printed as typed

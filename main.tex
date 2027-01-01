@@ -37,6 +37,16 @@
     of \texttt{main.tex}, replace this text, and keep the commands you need.
 }
 
+% Required by AOM if you used AI at any stage: name the model and its purpose.
+% State for each stage whether AI was used: conceptualization, research design,
+% data preparation and analysis, presentation of results, writing and editing.
+% Do not include anything that identifies you.
+\aidisclosure{%
+    [Model and version] was used for [purpose] in [stage of the research].
+    No AI tools were used in the other stages. The authors reviewed, verified,
+    and accepted all AI-involved output.
+}
+
 % Printed only with the journal option. Upload the PDF to AOM, not this file.
 \paperauthor{First Author}{
     University\\
@@ -175,7 +185,7 @@ To change the size of a drawing, change its measurements rather than scaling it,
 
 \section{Before You Submit}
 
-The limit is 40 pages, including references, tables, figures, and appendices. Enter your submission ID at the top of \texttt{main.tex} and compile again.
+The limit is 40 pages, including references, tables, figures, and appendices. Enter your submission ID at the top of \texttt{main.tex} and compile again. If you used AI at any stage, disclose it on the first page with \verb|\aidisclosure|, as AOM's AI policy requires.
 
 Then work through \texttt{CHECKLIST.md}, and upload the PDF, not the source files.
 
@@ -200,6 +210,7 @@ Each appendix starts with \verb|\section|. Tables and figures in an appendix sta
         \texttt{\string\submissionid}    & ID in the header of page 1         \\
         \texttt{\string\paperabstract}   & Abstract                           \\
         \texttt{\string\keywords}        & Keywords below the abstract        \\
+        \texttt{\string\aidisclosure}    & AI use, conference version only    \\
         \texttt{\string\paperauthor}     & Author, journal version only       \\
         \texttt{\string\acknowledgments} & Thanks, journal version only       \\
         \texttt{\string\references}      & Reference list                     \\
