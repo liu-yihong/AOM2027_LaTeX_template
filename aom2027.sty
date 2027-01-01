@@ -19,7 +19,7 @@
 %%begin novalidate
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{aom2027}[2026/12/31 v1.4 AOM 2027 Annual Meeting papers (unofficial)]
+\ProvidesPackage{aom2027}[2026/12/31 v1.5 AOM 2027 Annual Meeting papers (unofficial)]
 
 \newif\ifaom@conference
 \newif\ifaom@sharepages
@@ -312,6 +312,23 @@
     \end{landscape}
 }
 \DeclareDelayedFloatFlavor{addlfigure}{figure}
+
+% \begin{drawfigure}{width}{title}{note} drawing \end{drawfigure}
+% For figures drawn in LaTeX, such as TikZ and pgfplots.
+\newenvironment{drawfigure}[3]{%
+    \def\aom@drawnote{\figurenote{#3}}%
+    \begin{figure}[h]
+        \centering
+        \caption{#2}
+        \begin{minipage}{#1}
+            \centering
+}{%
+            \par\vspace{0.5\baselineskip}%
+            \aom@drawnote
+        \end{minipage}
+    \end{figure}
+}
+\DeclareDelayedFloatFlavor{drawfigure}{figure}
 
 \RequirePackage{booktabs}
 \RequirePackage{multirow}

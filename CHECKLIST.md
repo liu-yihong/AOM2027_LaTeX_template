@@ -25,7 +25,7 @@ AOM says papers that miss the formatting rules are not reviewed.
 | [ ] | 2 | US Letter (8.5 x 11 in) or A4 paper | C p.12, G | OK: Letter | For A4, change letterpaper to a4paper in main.tex |
 | [ ] | 3 | 1-inch (2.5 cm) margins | C p.12, G | OK | Check that wide tables, equations and URLs do not stick out |
 | [ ] | 4 | Times New Roman or Calibri | C p.12, G | OK with XeLaTeX where the font is installed, as on Overleaf | Compile with XeLaTeX and check the PDF's fonts; see note 1 |
-| [ ] | 5 | 12-point type | C p.12, G | OK for text, references, captions, notes and footnotes | Avoid \small and similar in tables; see note 2 |
+| [ ] | 5 | 12-point type | C p.12, G | OK for text, references, captions, notes and footnotes | Avoid \small and similar in tables; do not scale drawings; see note 2 |
 | [ ] | 6 | Double-spaced (references may be single-spaced) | C p.12, G | OK: same line distance as Word | |
 | [ ] | 7 | Submission ID in the header, upper right, on the first page | C p.12, p.23, G | OK: position | Replace 00000 in \submissionid with your ID |
 | [ ] | 8 | Pages numbered | C p.12, G | OK: every page, from 1 | |

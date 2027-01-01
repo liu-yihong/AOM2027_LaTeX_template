@@ -14,6 +14,12 @@
 %                to turn it on, write [conference,sharepages]
 \usepackage[conference]{aom2027}
 
+% For figures drawn in LaTeX. Delete these lines if you use image files only.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{pgfplots} % data plots
+\pgfplotsset{compat=1.18}
+
 % ----- Paper details ------------------------------------------------------
 
 % Title Case, exactly as entered in the Submission Center
@@ -143,13 +149,29 @@ Write a table where you discuss it. It moves to the end of the paper, and a mark
 
 \subsection{Figures}
 
-Save the image in the \texttt{figures} folder and add it with \texttt{addfigure}, which takes the width, the file, the title, and a note. Figure~\ref{fig:model} is an example. Put the label inside the title, and leave the note empty if you need none. The landscape version is \texttt{addlfigure}.
+For an image file, save it in the \texttt{figures} folder and use \texttt{addfigure}, which takes the width, the file, the title, and a note:
 
-% Keep \end{addfigure} on a line of its own; the same goes for tables.
-\begin{addfigure}{0.9\linewidth}{figures/model}{Sample Research Model\label{fig:model}}{Invented model for illustration.}
+\begin{verbatim}
+\begin{addfigure}{0.8\linewidth}{figures/file}{Title\label{fig:x}}{Note}
 \end{addfigure}
+\end{verbatim}
 
-By default, each table and figure gets its own page. To let small ones share a page, add the \texttt{sharepages} option at the top of \texttt{main.tex}.
+To draw a figure in LaTeX, use \texttt{drawfigure}, which takes the width, the title, and a note. Its labels then match the font of the paper. Figure~\ref{fig:model} is a research model drawn with TikZ, and Figure~\ref{fig:interaction} is a plot made with pgfplots from a data file.
+
+% Put the label inside the title, and leave the note empty if you need none.
+% Keep \end{drawfigure} on a line of its own; the same goes for addfigure and
+% tables.
+\begin{drawfigure}{0.95\linewidth}{Sample Research Model\label{fig:model}}{Invented model for illustration.}
+    \input{figures/model.tikz}
+\end{drawfigure}
+
+\begin{drawfigure}{0.8\linewidth}{Sample Interaction Plot\label{fig:interaction}}{Invented values for illustration.}
+    \input{figures/interaction.tikz}
+\end{drawfigure}
+
+To plot your own results, export them from R, Stata, or another program as a CSV file with column names in the first row. Save the file in the \texttt{figures} folder, and change the file name, columns, and axis limits in \texttt{interaction.tikz}. The sample uses different line styles and markers, so it also works in black and white.
+
+To change the size of a drawing, change its measurements rather than scaling it, because scaling also changes the size of the labels. By default, each table and figure gets its own page. To let small ones share a page, add the \texttt{sharepages} option at the top of \texttt{main.tex}.
 
 \section{Before You Submit}
 
@@ -182,10 +204,11 @@ Each appendix starts with \verb|\section|. Tables and figures in an appendix sta
         \texttt{\string\acknowledgments} & Thanks, journal version only       \\
         \texttt{\string\references}      & Reference list                     \\
         \texttt{tptable}, \texttt{ltptable}     & Table, portrait or landscape  \\
-        \texttt{addfigure}, \texttt{addlfigure} & Figure, portrait or landscape \\
+        \texttt{addfigure}, \texttt{addlfigure} & Image file, portrait or landscape \\
+        \texttt{drawfigure}              & Figure drawn in LaTeX \\
         \bottomrule
     \end{tabular}
-    \tablenote{Commands start with a backslash; the last two rows are environments.}
+    \tablenote{Commands start with a backslash; the last three rows are environments.}
 \end{tptable}
 
 \end{document}

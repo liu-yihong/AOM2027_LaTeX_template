@@ -1,0 +1,22 @@
+% Interaction plot, drawn with pgfplots from the data in interaction.csv.
+% Line styles and markers differ, so the plot also works in black and white.
+\begin{tikzpicture}
+    \begin{axis}[
+        width=12cm, height=8cm,
+        xlabel={Team diversity}, ylabel={Team performance},
+        xmin=0, xmax=0.8, ymin=2.5, ymax=4.5,
+        xtick={0,0.2,...,0.8}, ytick={2.5,3.0,...,4.5},
+        xticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1},
+        axis lines=left, clip=false,
+        legend pos=north west, legend cell align=left,
+        legend style={draw=none, fill=none}
+    ]
+        \addplot[black, thick, mark=*]
+            table[x=diversity, y=low, col sep=comma] {figures/interaction.csv};
+        \addlegendentry{Low task complexity}
+        \addplot[black, thick, dashed, mark=square*, mark options={solid, fill=white}]
+            table[x=diversity, y=high, col sep=comma] {figures/interaction.csv};
+        \addlegendentry{High task complexity}
+    \end{axis}
+\end{tikzpicture}

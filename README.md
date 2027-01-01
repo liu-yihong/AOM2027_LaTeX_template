@@ -68,7 +68,7 @@ your data, code or GitHub account.
 |---|---|
 | `main.tex` | Your paper; starts as a sample paper that explains the template |
 | `references.bib` | Sample references; replace them with yours |
-| `figures/` | Images; holds one sample figure |
+| `figures/` | Your figures; holds a sample research model (`model.tikz`) and a sample plot (`interaction.tikz`) with its data (`interaction.csv`) |
 | `aom2027.sty` | Layout and commands; no need to edit |
 | `aomlike.bst` | AOM reference style; no need to edit |
 | `CHECKLIST.md` | The 2027 rules, one by one, with sources |
@@ -96,9 +96,13 @@ your data, code or GitHub account.
 ## Tables and figures
 
 - Put the label inside the title: `{Research Model\label{fig:model}}`.
-- Keep `\end{tptable}` and `\end{addfigure}` on a line of their own.
+- Keep `\end{tptable}`, `\end{addfigure}` and `\end{drawfigure}` on a line of their own.
 - Use `\sym{*}` for significance stars, and `\starlegend` below a table note for a full legend.
-- Leave the last argument of `addfigure` empty if the figure needs no note.
+- Leave the last argument of `addfigure` or `drawfigure` empty if the figure needs no note.
+- Use `addfigure` for image files and `drawfigure` for figures drawn in LaTeX.
+- `main.tex` loads TikZ for diagrams and pgfplots for data plots. Delete those lines if you do not need them.
+- To plot your own results, save them as a CSV file in `figures/` and adapt `interaction.tikz`.
+- Change the measurements of a drawing rather than scaling it, so the labels stay at 12 point.
 - Remove personal data from images before adding them.
 
 ## Equations
@@ -115,7 +119,8 @@ Structure and content
 
 - Setup moved from the main file into `aom2027.sty`, with options and short
   commands such as `\papertitle` and `\references`
-- New sample paper, references, table and figure
+- New sample paper, references, table and figures
+- `drawfigure` for figures drawn with TikZ or pgfplots
 
 Layout (`aom2027.sty`)
 

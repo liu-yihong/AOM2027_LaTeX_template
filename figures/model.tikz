@@ -1,0 +1,18 @@
+% Research model, drawn with TikZ.
+% To change the size, change the distances in cm. Do not use scale or
+% \resizebox: the labels must stay at 12 point.
+\begin{tikzpicture}[
+    box/.style={draw, align=center, minimum width=3.2cm, minimum height=1.2cm},
+    arrow/.style={-{Stealth[length=3mm]}, semithick}
+]
+    % Boxes
+    \node[box] (x) {Team\\diversity};
+    \node[box, right=8.5cm of x] (y) {Team\\performance};
+    \coordinate (mid) at ($(x.east)!.55!(y.west)$);
+    \node[box, above=1.6cm of mid] (m1) {Task\\complexity};
+    \node[box, below=1.6cm of mid] (m2) {Team\\tenure};
+    % Arrows
+    \draw[arrow] (x) -- node[above, pos=.27] {Hypothesis 1 (+)} (y);
+    \draw[arrow] (m1) -- node[right] {Hypothesis 2a ($-$)} ($(mid)+(0,1pt)$);
+    \draw[arrow] (m2) -- node[right] {Hypothesis 2b (+)} ($(mid)-(0,1pt)$);
+\end{tikzpicture}
